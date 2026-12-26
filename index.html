@@ -524,19 +524,119 @@ if(current==="Assistant"){
     </div>
   `;
 }
+
 else if(current==="Organizer"){
   data.tasks = Array.isArray(data.tasks) ? data.tasks : [];
+  data.taskFilter = data.taskFilter || "All";
+
+  const completed = data.tasks.filter(t=>t.done).length;
+  const total = data.tasks.length;
+  const active = total - completed;
+  const progress = total ? Math.round(completed / total * 100) : 0;
 
   a.innerHTML=`
     <div class="eyebrow">YOUR DAILY LIFE</div>
     <h1>Your day. Organized.</h1>
-    <p>Plan your tasks and keep moving forward.</p>
+    <p>A clearer mind starts with a clearer plan.</p>
 
-    <div class="card">
-      <h2>My tasks</h2>
-      <input id="organizerTaskInput" type="text"
+    <div style="
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin:24px 0;
+    ">
+      <div style="
+        background:#202125;
+        border:1px solid #414249;
+        border-radius:16px;
+        padding:18px;
+      ">
+        <div class="eyebrow">TOTAL TASKS</div>
+        <div style="font-size:32px;color:#F1EEE8;margin-top:8px;">
+          ${total}
+        </div>
+        <p class="muted" style="font-size:12px;margin:4px 0 0;">
+          All your tasks
+        </p>
+      </div>
+
+      <div style="
+        background:#202125;
+        border:1px solid #414249;
+        border-radius:16px;
+        padding:18px;
+      ">
+        <div class="eyebrow">COMPLETED</div>
+        <div style="font-size:32px;color:#F1EEE8;margin-top:8px;">
+          ${completed}
+        </div>
+        <p class="muted" style="font-size:12px;margin:4px 0 0;">
+          ${active} remaining
+        </p>
+      </div>
+    </div>
+
+    <div style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:16px;
+      padding:20px;
+      margin-bottom:22px;
+    ">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="margin:0;">Daily progress</h2>
+        <span style="color:#D6D4CE;font-size:14px;">
+          ${progress}%
+        </span>
+      </div>
+
+      <div style="
+        height:7px;
+        background:#414249;
+        border-radius:10px;
+        overflow:hidden;
+        margin-top:17px;
+      ">
+        <div style="
+          width:${progress}%;
+          height:100%;
+          background:#D6D4CE;
+          border-radius:10px;
+          transition:width .3s ease;
+        "></div>
+      </div>
+
+      <p class="muted" style="font-size:12px;margin:12px 0 0;">
+        ${completed} of ${total} tasks completed
+      </p>
+    </div>
+
+    <div style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:16px;
+      padding:20px;
+      margin-bottom:24px;
+    ">
+      <div class="eyebrow">PLAN YOUR DAY</div>
+      <h2 style="margin-top:8px;">Add a task</h2>
+
+      <input id="organizerTaskInput"
+        class="field"
+        type="text"
         placeholder="What do you need to do?">
-      <input id="organizerTaskDate" type="date" class="field">
+
+      <label class="muted" style="display:block;margin:14px 0 7px;font-size:12px;">
+        Deadline
+      </label>
+
+      <input id="organizerTaskDate"
+        type="date"
+        class="field">
+
+      <label class="muted" style="display:block;margin:14px 0 7px;font-size:12px;">
+        Priority
+      </label>
 
       <select id="organizerTaskPriority" class="field">
         <option value="Low">Low priority</option>
@@ -544,42 +644,128 @@ else if(current==="Organizer"){
         <option value="High">High priority</option>
       </select>
 
-      <button class="action" onclick="addTask()">+ Add task</button>
+      <button class="send" onclick="addTask()" style="
+        width:100%;
+        margin-top:16px;
+        border-radius:12px;
+      ">
+        + Add task
+      </button>
     </div>
 
-    <div class="card">
-      <h2>Today's activities</h2>
+    <div>
+      <div class="eyebrow">YOUR PERSONAL WORKSPACE</div>
+      <h2 style="margin:8px 0 16px;">My tasks</h2>
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:15px 0">
-        <button class="action" onclick="setTaskFilter('All')">All</button>
-        <button class="action" onclick="setTaskFilter('Active')">Active</button>
-        <button class="action" onclick="setTaskFilter('Completed')">Completed</button>
+      <div style="
+        display:flex;
+        gap:8px;
+        margin-bottom:18px;
+        flex-wrap:wrap;
+      ">
+        ${["All","Active","Completed"].map(f=>`
+          <button onclick="setTaskFilter('${f}')" style="
+            padding:9px 15px;
+            border-radius:20px;
+            border:1px solid ${data.taskFilter===f?"#D6D4CE":"#414249"};
+            background:${data.taskFilter===f?"#D6D4CE":"#202125"};
+            color:${data.taskFilter===f?"#17181b":"#F1EEE8"};
+            font-size:12px;
+          ">${f}</button>
+        `).join("")}
       </div>
 
       ${
         data.tasks.length
         ? data.tasks.map((task,i)=>({task,i}))
           .filter(({task}) =>
-            !data.taskFilter ||
-            data.taskFilter === "All" ||
-            (data.taskFilter === "Active" && !task.done) ||
-            (data.taskFilter === "Completed" && task.done)
+            data.taskFilter==="All" ||
+            (data.taskFilter==="Active" && !task.done) ||
+            (data.taskFilter==="Completed" && task.done)
           )
           .map(({task,i})=>`
-            <div class="card">
-              <p>${task.done ? "✓" : "○"} ${escapeHTML(task.text)}</p>
-              ${task.date ? "<p class='muted'>Deadline: " + escapeHTML(task.date) + "</p>" : ""}
-              <p class="muted">Priority: ${escapeHTML(task.priority || "Medium")}</p>
-              <button class="action" onclick="toggleTask(${i})">
-                ${task.done ? "Mark as active" : "Complete"}
-              </button>
-              <button class="action" onclick="deleteTask(${i})">Delete</button>
+            <div style="
+              background:#202125;
+              border:1px solid #414249;
+              border-radius:15px;
+              padding:17px;
+              margin-bottom:12px;
+              opacity:${task.done?".65":"1"};
+            ">
+              <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:flex-start;
+                gap:10px;
+              ">
+                <div style="
+                  color:#F1EEE8;
+                  font-size:15px;
+                  line-height:1.5;
+                  overflow-wrap:anywhere;
+                  ${task.done?"text-decoration:line-through;":""}
+                ">
+                  ${escapeHTML(task.text)}
+                </div>
+
+                <span style="
+                  font-size:10px;
+                  padding:5px 9px;
+                  border-radius:20px;
+                  white-space:nowrap;
+                  border:1px solid #55565c;
+                  color:${task.priority==="High"?"#E2A3A3":task.priority==="Low"?"#A5B6A5":"#D6D4CE"};
+                ">
+                  ${escapeHTML(task.priority || "Medium")}
+                </span>
+              </div>
+
+              ${task.date?`
+                <p style="
+                  color:#99999f;
+                  font-size:12px;
+                  margin:12px 0;
+                ">Deadline: ${escapeHTML(task.date)}</p>
+              `:""}
+
+              <div style="
+                display:flex;
+                gap:8px;
+                margin-top:15px;
+                padding-top:13px;
+                border-top:1px solid #414249;
+              ">
+                <button class="action"
+                  onclick="toggleTask(${i})"
+                  style="font-size:12px;">
+                  ${task.done?"Mark as active":"✓ Complete"}
+                </button>
+
+                <button class="action"
+                  onclick="deleteTask(${i})"
+                  style="font-size:12px;color:#D99A9A;">
+                  Delete
+                </button>
+              </div>
             </div>
           `).join("")
-        : "<p class='muted'>No tasks yet. Add your first task above.</p>"
+        : `<div style="
+            background:#202125;
+            border:1px solid #414249;
+            border-radius:15px;
+            padding:25px 18px;
+            text-align:center;
+          ">
+            <p style="color:#F1EEE8;">${data.taskFilter==="Completed"?"No completed tasks yet.":data.taskFilter==="Active"?"No active tasks.":"Your task list is empty."}</p>
+            <p class="muted" style="font-size:12px;">
+              Add a task and start organizing your day.
+            </p>
+          </div>`
       }
-    </div>`;
+    </div>
+  `;
 }
+
 else if(current==="Projects"||current==="Goals"||current==="Library")collection(a,current);
 
 else if(current==="History")a.innerHTML=`
