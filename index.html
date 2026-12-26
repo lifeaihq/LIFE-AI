@@ -1741,7 +1741,7 @@ function collection(el,type){
 let key=type.toLowerCase(),label=type==="Library"?"Save a note":"Add "+(type==="Projects"?"a project":"a goal");
 el.innerHTML=`<div class="eyebrow">YOUR PERSONAL SPACE</div><div class="sectiontop"><h1>${type}</h1><button class="action" onclick="addItem('${key}')">+ Add</button></div><p>${type==="Projects"?"Give your ideas a place to grow.":type==="Goals"?"Small steps. Meaningful progress.":"Keep useful thoughts close."}</p><div class="card"><p>${label}</p><input class="field" id="newItem" placeholder="${type==="Library"?"Write a note...":"Give it a name..."}"><button class="send" onclick="saveItem('${key}')">Save</button></div>${list(data[key],key)}`;
 }
-  function filterLibrary(){
+  window.filterLibrary = function(){
   const input = document.getElementById("librarySearch");
   const container = document.getElementById("libraryNotes");
 
