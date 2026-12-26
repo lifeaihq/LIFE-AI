@@ -581,29 +581,176 @@ else if(current==="Organizer"){
     </div>`;
 }
 else if(current==="Projects"||current==="Goals"||current==="Library")collection(a,current);
+
 else if(current==="History")a.innerHTML=`
 <div class="eyebrow">YOUR ACTIVITY</div>
 <h1>Conversation history</h1>
 <p>Return to your previous conversations.</p>
 
-<div class="card">
-  <h2>All conversations</h2>
+${(()=>{
+  const conversations = Array.isArray(data.conversations)
+    ? data.conversations
+    : [];
 
-  ${Array.isArray(data.conversations) && data.conversations.length
-    ? data.conversations.map(c=>`
-      <div class="card" style="margin-bottom:12px;">
-        <h3>${escapeHTML(c.title || "New conversation")}</h3>
-        <p class="muted">${escapeHTML(c.date || "")}</p>
-        <p class="muted">${(c.messages || []).length} messages</p>
+  const groups = {
+    Today: [],
+    Yesterday: [],
+    Previous: []
+  };
 
-        <button class="action" onclick="openConversation('${c.id}')">
-          Open conversation →
-        </button>
-      </div>
-    `).join("")
-    : "<p class='muted'>No conversations yet.</p>"
+  function parseDate(value){
+    let d = new Date(value);
+
+    if(!isNaN(d.getTime())) return d;
+
+    const match = String(value || "").match(
+      /(\d{1,2})\.(\d{1,2})\.(\d{4})(?:,\s*(\d{1,2}):(\d{2}))?/
+    );
+
+    if(match){
+      return new Date(
+        Number(match[3]),
+        Number(match[2])-1,
+        Number(match[1]),
+        Number(match[4] || 0),
+        Number(match[5] || 0)
+      );
+    }
+
+    return null;
   }
-</div>`;
+
+  const now = new Date();
+  const today = new Date(
+    now.getFullYear(), now.getMonth(), now.getDate()
+  );
+
+  conversations.forEach(c=>{
+    const d = parseDate(c.date);
+    let group = "Previous";
+
+    if(d){
+      const day = new Date(
+        d.getFullYear(), d.getMonth(), d.getDate()
+      );
+
+      const difference = Math.round(
+        (today.getTime()-day.getTime())/86400000
+      );
+
+      if(difference === 0) group = "Today";
+      else if(difference === 1) group = "Yesterday";
+    }
+
+    groups[group].push(c);
+  });
+
+  return ["Today","Yesterday","Previous"].map(group=>{
+    if(!groups[group].length) return "";
+
+    return `
+      <div style="margin-top:30px;">
+        <div style="
+          color:#99999f;
+          font-size:11px;
+          letter-spacing:3px;
+          margin-bottom:14px;
+          font-weight:600;
+        ">${group.toUpperCase()}</div>
+
+        ${groups[group].map(c=>{
+          const messages = Array.isArray(c.messages)
+            ? c.messages
+            : [];
+
+          const lastMessage = messages[messages.length-1];
+
+          const preview = lastMessage
+            ? String(lastMessage.content || "")
+            : "No messages yet.";
+
+          const d = parseDate(c.date);
+
+          const formattedDate = d
+            ? d.toLocaleString()
+            : (c.date || "");
+
+          return `
+            <div style="
+              background:#202125;
+              border:1px solid #414249;
+              border-radius:16px;
+              padding:17px;
+              margin-bottom:13px;
+            ">
+              <h3 style="
+                color:#F1EEE8;
+                font-size:16px;
+                font-weight:500;
+                margin:0 0 9px;
+                line-height:1.4;
+              ">${escapeHTML(c.title || "New conversation")}</h3>
+
+              <p style="
+                color:#99999f;
+                font-size:12px;
+                margin:0 0 12px;
+              ">${escapeHTML(formattedDate)}</p>
+
+              <p style="
+                color:#B5B5BA;
+                font-size:13px;
+                line-height:1.5;
+                margin:0 0 16px;
+                overflow-wrap:anywhere;
+              ">${escapeHTML(preview.slice(0,110))}${preview.length>110?"...":""}</p>
+
+              <div style="
+                display:flex;
+                align-items:center;
+                justify-content:space-between;
+                border-top:1px solid #414249;
+                padding-top:13px;
+              ">
+                <span style="
+                  color:#92939A;
+                  font-size:11px;
+                ">${messages.length} messages</span>
+
+                <button class="action"
+                  onclick="openConversation('${escapeHTML(c.id)}')"
+                  style="
+                    border:1px solid #55565c;
+                    border-radius:20px;
+                    background:transparent;
+                    color:#F1EEE8;
+                    padding:8px 13px;
+                    font-size:12px;
+                  ">
+                  Reopen →
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }).join("");
+})()}
+
+${!data.conversations || !data.conversations.length
+  ? `<div class="card" style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:16px;
+      padding:24px;
+      text-align:center;
+    ">
+      <p class="muted">No conversations yet.</p>
+    </div>`
+  : ""}
+`;
+
   else if(current==="Memory")a.innerHTML=`
 <div class="eyebrow">YOUR PERSONAL INTELLIGENCE</div>
 <h1>What LIFE AI remembers.</h1>
