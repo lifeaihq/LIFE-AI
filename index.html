@@ -382,11 +382,48 @@ function deleteTask(index){
 }window.onerror = function(message, source, line, column){
   alert("LIFE AI ERROR: " + message + " | Line: " + line);
 };
+  function newChat(){
+  data.conversations = Array.isArray(data.conversations)
+    ? data.conversations
+    : [];
+
+  const newConversation = {
+    id: Date.now().toString(),
+    title: "New conversation",
+    date: new Date().toLocaleString(),
+    messages: []
+  };
+
+  data.conversations.unshift(newConversation);
+
+  data.activeConversationId = newConversation.id;
+  data.messages = [];
+
+  save();
+  render();
+}
 function render(){
 nav();let a=document.getElementById("app");
 if(current==="Assistant"){
   a.innerHTML=`
-    <div class="eyebrow">LIFE AI</div>
+    <div style="
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+">
+  <div class="eyebrow">LIFE AI</div>
+
+  <button class="action" onclick="newChat()" style="
+    border:1px solid #55565c;
+    color:#F1EEE8;
+    background:#202125;
+    border-radius:20px;
+    padding:9px 15px;
+  ">
+    + New Chat
+  </button>
+</div>
 
     <div class="chatbox">
       <div id="chatMessages" class="chat-messages">
