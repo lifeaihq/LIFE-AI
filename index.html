@@ -2038,15 +2038,226 @@ else if(current==="Settings"){
     </div>
   `;
 }
-else a.innerHTML=`<div class="card">
-  <h2>Data and security</h2>
-  <p>Your information belongs to you. Download a copy of your LIFE AI data whenever you need it.</p>
-  <button class="action" onclick="exportData()">Export my data ↓</button>
 
-  <button class="action" onclick="deleteAccount()" style="border-color:#8b4545;color:#d98b8b;margin-top:12px">
-    Delete my account permanently
-  </button>
-</div>`;
+else a.innerHTML=`
+  <div style="padding:12px 0 40px;">
+
+    <div class="eyebrow" style="letter-spacing:4px;">
+      LIFE AI / PRIVACY CENTER
+    </div>
+
+    <h1 style="
+      font-family:Georgia,serif;
+      font-size:43px;
+      line-height:1.12;
+      font-weight:400;
+      color:#F1EEE8;
+      margin:26px 0 12px;
+    ">
+      Your privacy.<br>
+      <span style="color:#A9A9B0;">Your control.</span>
+    </h1>
+
+    <p style="
+      color:#A6A6AD;
+      font-size:14px;
+      line-height:1.9;
+      max-width:440px;
+      margin-bottom:30px;
+    ">
+      Your personal space deserves transparency.
+      Understand your data and manage your LIFE AI account.
+    </p>
+
+    <div style="
+      background:linear-gradient(145deg,#303137,#1B1C20);
+      border:1px solid #55565D;
+      border-radius:24px;
+      padding:24px;
+      margin-bottom:24px;
+    ">
+      <div class="eyebrow">01 / PRIVACY OVERVIEW</div>
+
+      <h2 style="
+        font-family:Georgia,serif;
+        font-size:25px;
+        font-weight:400;
+        color:#F1EEE8;
+        margin:18px 0 10px;
+      ">
+        Your data matters.
+      </h2>
+
+      <p style="font-size:13px;line-height:1.9;color:#B6B6BD;">
+        LIFE AI provides tools to manage your personal information,
+        conversations and saved content. You remain in control
+        of the actions available in your account.
+      </p>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:13px;">
+      02 / YOUR INFORMATION
+    </div>
+
+    <div style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:20px;
+      padding:20px;
+      margin-bottom:12px;
+    ">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <div style="font-size:23px;color:#C4C4CC;">◈</div>
+        <div>
+          <h3 style="color:#F1EEE8;font-size:16px;margin:0 0 5px;">
+            Conversations
+          </h3>
+          <p style="font-size:12px;color:#A6A6AD;margin:0;line-height:1.7;">
+            Your saved AI conversations and chat history.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:20px;
+      padding:20px;
+      margin-bottom:12px;
+    ">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <div style="font-size:23px;color:#C4C4CC;">✧</div>
+        <div>
+          <h3 style="color:#F1EEE8;font-size:16px;margin:0 0 5px;">
+            Personal Memory
+          </h3>
+          <p style="font-size:12px;color:#A6A6AD;margin:0;line-height:1.7;">
+            Information saved to help LIFE AI understand your preferences.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:20px;
+      padding:20px;
+      margin-bottom:28px;
+    ">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <div style="font-size:23px;color:#C4C4CC;">◇</div>
+        <div>
+          <h3 style="color:#F1EEE8;font-size:16px;margin:0 0 5px;">
+            Projects & Personal Content
+          </h3>
+          <p style="font-size:12px;color:#A6A6AD;margin:0;line-height:1.7;">
+            Your saved projects, goals, notes and personal workspace.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:13px;">
+      03 / DATA MANAGEMENT
+    </div>
+
+    <div style="
+      background:linear-gradient(145deg,#292A30,#1C1D21);
+      border:1px solid #505158;
+      border-radius:22px;
+      padding:23px;
+      margin-bottom:15px;
+    ">
+      <h2 style="
+        font-family:Georgia,serif;
+        font-size:23px;
+        font-weight:400;
+        color:#F1EEE8;
+        margin:0 0 10px;
+      ">
+        Your information, accessible.
+      </h2>
+
+      <p style="font-size:13px;line-height:1.8;color:#B1B1B8;margin-bottom:20px;">
+        Request a copy of your LIFE AI data and keep your own records.
+      </p>
+
+      <button class="action"
+        onclick="exportData()"
+        style="width:100%;padding:14px;">
+        Export my data ↓
+      </button>
+    </div>
+
+    <div class="eyebrow" style="margin:28px 0 13px;">
+      04 / ACCOUNT PROTECTION
+    </div>
+
+    <div style="
+      background:#202125;
+      border:1px solid #414249;
+      border-radius:22px;
+      padding:23px;
+      margin-bottom:15px;
+    ">
+      <h3 style="color:#F1EEE8;font-size:17px;margin:0 0 9px;">
+        Account security
+      </h3>
+
+      <p style="font-size:13px;line-height:1.8;color:#A6A6AD;margin:0;">
+        Your LIFE AI account is managed through its authentication system.
+        Keep your login credentials private.
+      </p>
+    </div>
+
+    <div style="
+      background:linear-gradient(145deg,#302326,#211D20);
+      border:1px solid #684348;
+      border-radius:22px;
+      padding:23px;
+      margin-top:28px;
+    ">
+      <div class="eyebrow" style="color:#C58D91;">
+        05 / PERMANENT ACTION
+      </div>
+
+      <h2 style="
+        font-family:Georgia,serif;
+        font-size:23px;
+        font-weight:400;
+        color:#F1EEE8;
+        margin:17px 0 10px;
+      ">
+        Delete your account.
+      </h2>
+
+      <p style="font-size:13px;line-height:1.8;color:#C2AEB0;margin-bottom:20px;">
+        Permanently request the deletion of your LIFE AI account
+        and associated data.
+      </p>
+
+      <button class="action"
+        onclick="deleteAccount()"
+        style="width:100%;padding:14px;border-color:#98585D;color:#E3A0A3;">
+        Delete my account permanently
+      </button>
+    </div>
+
+    <p style="
+      text-align:center;
+      color:#777880;
+      font-size:11px;
+      letter-spacing:1px;
+      margin-top:30px;
+    ">
+      LIFE AI · YOUR PRIVACY, YOUR CONTROL
+    </p>
+
+  </div>
+`;
+
 
 if(current !== "Assistant"){
   a.insertAdjacentHTML("afterbegin", `
