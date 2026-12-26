@@ -773,7 +773,253 @@ else if(current==="Organizer"){
   `;
 }
 
-else if(current==="Projects"||current==="Goals"||current==="Library")collection(a,current);
+else if(current==="Projects"){
+  //   data.projects = Array.isArray(data.projects)
+    ? data.projects : [];
+
+  const totalProjects = data.projects.length;
+
+  a.innerHTML = `
+    <div style="
+      padding:12px 0 25px;
+    ">
+      <div class="eyebrow" style="letter-spacing:4px;">
+        LIFE AI / WORKSPACE
+      </div>
+
+      <h1 style="
+        font-family:Georgia,serif;
+        font-size:38px;
+        line-height:1.12;
+        color:#F1EEE8;
+        margin:24px 0 8px;
+        font-weight:400;
+      ">
+        Your projects.<br>
+        <span style="color:#A9A9B0;">Your vision.</span>
+      </h1>
+
+      <p style="
+        color:#99999f;
+        font-size:14px;
+        line-height:1.7;
+        margin-bottom:28px;
+      ">
+        Everything you're building, in one place.
+      </p>
+
+      <div style="
+        background:linear-gradient(145deg,#292A30,#1C1D21);
+        border:1px solid #484950;
+        border-radius:20px;
+        padding:23px;
+        margin-bottom:15px;
+      ">
+        <div class="eyebrow">TOTAL PROJECTS</div>
+
+        <div style="
+          font-family:Georgia,serif;
+          font-size:46px;
+          color:#F1EEE8;
+          margin-top:10px;
+        ">
+          ${totalProjects}
+        </div>
+
+        <p style="
+          color:#A5A5AB;
+          font-size:12px;
+          margin:5px 0 0;
+        ">
+          Your ideas, organized.
+        </p>
+      </div>
+
+      <div style="
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin:32px 0 17px;
+      ">
+        <div>
+          <div class="eyebrow">YOUR WORKSPACE</div>
+          <h2 style="
+            color:#F1EEE8;
+            font-size:23px;
+            margin:7px 0 0;
+          ">
+            My projects
+          </h2>
+        </div>
+
+        <span style="
+          color:#BDBDC3;
+          font-size:12px;
+          border:1px solid #494A50;
+          padding:7px 11px;
+          border-radius:20px;
+        ">
+          ${totalProjects} saved
+        </span>
+      </div>
+
+      <div style="
+        background:#202125;
+        border:1px solid #414249;
+        border-radius:18px;
+        padding:20px;
+        margin-bottom:22px;
+      ">
+        <div class="eyebrow">CREATE SOMETHING NEW</div>
+
+        <h2 style="
+          color:#F1EEE8;
+          font-size:19px;
+          margin:9px 0 15px;
+        ">
+          Start a project
+        </h2>
+
+        <input
+          class="field"
+          id="newItem"
+          placeholder="Give your project a name..."
+          style="
+            width:100%;
+            box-sizing:border-box;
+            min-width:0;
+            margin-bottom:13px;
+          "
+        >
+
+        <button
+          class="send"
+          onclick="saveItem('projects')"
+          style="
+            width:100%;
+            border-radius:12px;
+            padding:13px;
+          "
+        >
+          + Create project
+        </button>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom:15px;">
+        YOUR COLLECTION
+      </div>
+
+      ${
+        totalProjects
+        ? data.projects.map((project,i)=>`
+          <div style="
+            background:linear-gradient(145deg,#25262B,#1D1E22);
+            border:1px solid #414249;
+            border-radius:18px;
+            padding:19px;
+            margin-bottom:13px;
+          ">
+            <div style="
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              margin-bottom:15px;
+            ">
+              <span style="
+                color:#B8B8BE;
+                font-size:10px;
+                letter-spacing:2px;
+              ">
+                PROJECT ${String(i+1).padStart(2,"0")}
+              </span>
+
+              <span style="
+                width:8px;
+                height:8px;
+                border-radius:50%;
+                background:#BFC0C6;
+              "></span>
+            </div>
+
+            <h3 style="
+              color:#F1EEE8;
+              font-family:Georgia,serif;
+              font-size:21px;
+              font-weight:400;
+              margin:0 0 10px;
+              overflow-wrap:anywhere;
+            ">
+              ${escapeHTML(project.text || project)}
+            </h3>
+
+            <div style="
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              border-top:1px solid #414249;
+              padding-top:14px;
+              margin-top:15px;
+            ">
+              <span style="
+                color:#99999f;
+                font-size:11px;
+              ">
+                ${escapeHTML(project.date || "Saved project")}
+              </span>
+
+              <button
+                class="action"
+                onclick="removeItem('projects',${i})"
+                style="
+                  font-size:11px;
+                  padding:7px 11px;
+                  color:#D5A0A0;
+                "
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join("")
+        : `
+          <div style="
+            background:#202125;
+            border:1px solid #414249;
+            border-radius:18px;
+            padding:30px 20px;
+            text-align:center;
+          ">
+            <div style="
+              color:#D6D4CE;
+              font-size:28px;
+              margin-bottom:12px;
+            ">✦</div>
+
+            <h3 style="
+              color:#F1EEE8;
+              font-family:Georgia,serif;
+              font-size:20px;
+              font-weight:400;
+            ">
+              Your next big idea starts here.
+            </h3>
+
+            <p style="
+              color:#99999f;
+              font-size:12px;
+              line-height:1.7;
+            ">
+              Create your first project and give your ideas a place to grow.
+            </p>
+          </div>
+        `
+      }
+    </div>
+  `;
+}
+else if(current==="Goals"||current==="Library"){
+  collection(a,current);
+}
 
 else if(current==="History")a.innerHTML=`
 <div class="eyebrow">YOUR ACTIVITY</div>
