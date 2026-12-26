@@ -1017,7 +1017,230 @@ else if(current==="Projects"){
     </div>
   `;
 }
-else if(current==="Goals"||current==="Library"){
+else if(current==="Goals"){
+    data.goals = Array.isArray(data.goals)
+    ? data.goals : [];
+
+  const totalGoals = data.goals.length;
+
+  a.innerHTML = `
+    <div style="padding:12px 0 25px;">
+
+      <div class="eyebrow" style="letter-spacing:4px;">
+        LIFE AI / PERSONAL GROWTH
+      </div>
+
+      <h1 style="
+        font-family:Georgia,serif;
+        font-size:38px;
+        line-height:1.12;
+        color:#F1EEE8;
+        margin:24px 0 8px;
+        font-weight:400;
+      ">
+        Your goals.<br>
+        <span style="color:#A9A9B0;">Your future.</span>
+      </h1>
+
+      <p style="
+        color:#99999f;
+        font-size:14px;
+        line-height:1.7;
+        margin-bottom:28px;
+      ">
+        Turn your ambitions into meaningful progress.
+      </p>
+
+      <div style="
+        background:linear-gradient(145deg,#292A30,#1C1D21);
+        border:1px solid #484950;
+        border-radius:20px;
+        padding:23px;
+        margin-bottom:28px;
+      ">
+        <div class="eyebrow">MY OBJECTIVES</div>
+
+        <div style="
+          font-family:Georgia,serif;
+          font-size:46px;
+          color:#F1EEE8;
+          margin-top:10px;
+        ">
+          ${totalGoals}
+        </div>
+
+        <p style="
+          color:#A5A5AB;
+          font-size:12px;
+          margin:5px 0 0;
+        ">
+          Every achievement begins with a goal.
+        </p>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <div class="eyebrow">YOUR NEXT CHAPTER</div>
+
+        <h2 style="
+          color:#F1EEE8;
+          font-family:Georgia,serif;
+          font-size:24px;
+          font-weight:400;
+          margin:8px 0;
+        ">
+          What will you achieve?
+        </h2>
+      </div>
+
+      <div style="
+        background:#202125;
+        border:1px solid #414249;
+        border-radius:18px;
+        padding:20px;
+        margin-bottom:25px;
+      ">
+        <div class="eyebrow">SET A NEW GOAL</div>
+
+        <input
+          class="field"
+          id="newItem"
+          placeholder="Describe your goal..."
+          style="
+            width:100%;
+            box-sizing:border-box;
+            min-width:0;
+            margin:15px 0;
+          "
+        >
+
+        <button
+          class="send"
+          onclick="saveItem('goals')"
+          style="
+            width:100%;
+            border-radius:12px;
+            padding:13px;
+          "
+        >
+          + Add my goal
+        </button>
+      </div>
+
+      <div class="eyebrow" style="margin-bottom:15px;">
+        MY GOALS
+      </div>
+
+      ${
+        totalGoals
+        ? data.goals.map((goal,i)=>`
+          <div style="
+            background:linear-gradient(145deg,#25262B,#1D1E22);
+            border:1px solid #414249;
+            border-radius:18px;
+            padding:20px;
+            margin-bottom:13px;
+          ">
+
+            <div style="
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+              margin-bottom:15px;
+            ">
+              <span style="
+                color:#B8B8BE;
+                font-size:10px;
+                letter-spacing:2px;
+              ">
+                GOAL ${String(i+1).padStart(2,"0")}
+              </span>
+
+              <span style="
+                color:#BFC0C6;
+                font-size:11px;
+              ">
+                IN PROGRESS
+              </span>
+            </div>
+
+            <h3 style="
+              color:#F1EEE8;
+              font-family:Georgia,serif;
+              font-size:21px;
+              font-weight:400;
+              margin:0 0 12px;
+              overflow-wrap:anywhere;
+            ">
+              ${escapeHTML(goal.text || goal)}
+            </h3>
+
+            <div style="
+              border-top:1px solid #414249;
+              padding-top:14px;
+              margin-top:14px;
+              display:flex;
+              justify-content:space-between;
+              align-items:center;
+            ">
+              <span style="
+                color:#99999f;
+                font-size:11px;
+              ">
+                ${escapeHTML(goal.date || "Personal goal")}
+              </span>
+
+              <button
+                class="action"
+                onclick="removeItem('goals',${i})"
+                style="
+                  font-size:11px;
+                  padding:7px 11px;
+                  color:#D5A0A0;
+                "
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join("")
+        : `
+          <div style="
+            background:#202125;
+            border:1px solid #414249;
+            border-radius:18px;
+            padding:30px 20px;
+            text-align:center;
+          ">
+            <div style="
+              color:#D6D4CE;
+              font-size:28px;
+              margin-bottom:12px;
+            ">✦</div>
+
+            <h3 style="
+              color:#F1EEE8;
+              font-family:Georgia,serif;
+              font-size:20px;
+              font-weight:400;
+            ">
+              Your journey starts here.
+            </h3>
+
+            <p style="
+              color:#99999f;
+              font-size:12px;
+              line-height:1.7;
+            ">
+              Define your first goal and take the first step towards it.
+            </p>
+          </div>
+        `
+      }
+
+    </div>
+  `;
+}
+else if(current==="Library"){
   collection(a,current);
 }
 
