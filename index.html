@@ -789,7 +789,12 @@ data.messages.push({
   content: result.reply
 });
 
-activeConversation.title = activeConversation.title || v.slice(0, 40);
+if(
+  !activeConversation.title ||
+  activeConversation.title === "New conversation"
+){
+  activeConversation.title = v.trim().slice(0, 45);
+}
 
     data.messages = data.messages.slice(-20);
 
