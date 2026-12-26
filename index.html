@@ -1241,7 +1241,280 @@ else if(current==="Goals"){
   `;
 }
 else if(current==="Library"){
-  collection(a,current);
+    data.library = Array.isArray(data.library)
+    ? data.library : [];
+
+  const totalNotes = data.library.length;
+
+  a.innerHTML = `
+    <div style="padding:12px 0 35px;">
+
+      <div class="eyebrow" style="letter-spacing:4px;">
+        LIFE AI / KNOWLEDGE VAULT
+      </div>
+
+      <h1 style="
+        font-family:Georgia,serif;
+        font-size:39px;
+        line-height:1.12;
+        color:#F1EEE8;
+        font-weight:400;
+        margin:25px 0 10px;
+      ">
+        Your knowledge.<br>
+        <span style="color:#A9A9B0;">Your world.</span>
+      </h1>
+
+      <p style="
+        color:#99999f;
+        font-size:14px;
+        line-height:1.8;
+        margin-bottom:28px;
+      ">
+        A private space for everything worth remembering.
+      </p>
+
+      <div style="
+        background:linear-gradient(145deg,#303137,#1B1C20);
+        border:1px solid #55565D;
+        border-radius:22px;
+        padding:24px;
+        margin-bottom:24px;
+        position:relative;
+        overflow:hidden;
+      ">
+        <div class="eyebrow">YOUR PERSONAL ARCHIVE</div>
+
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:end;
+          margin-top:12px;
+        ">
+          <div>
+            <div style="
+              font-family:Georgia,serif;
+              font-size:53px;
+              color:#F1EEE8;
+              line-height:1;
+            ">${totalNotes}</div>
+
+            <p style="
+              color:#B5B5BB;
+              font-size:12px;
+              margin:9px 0 0;
+            ">Saved pieces of knowledge</p>
+          </div>
+
+          <div style="
+            font-size:34px;
+            color:#D2D1CD;
+            opacity:.8;
+          ">✧</div>
+        </div>
+
+        <div style="
+          height:1px;
+          background:linear-gradient(90deg,#777780,transparent);
+          margin-top:23px;
+        "></div>
+
+        <p style="
+          color:#B5B5BB;
+          font-size:11px;
+          letter-spacing:1px;
+          margin:13px 0 0;
+        ">
+          YOUR THOUGHTS. YOUR IDEAS. YOUR SPACE.
+        </p>
+      </div>
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin:32px 0 17px;
+      ">
+        <div>
+          <div class="eyebrow">THE COLLECTION</div>
+          <h2 style="
+            color:#F1EEE8;
+            font-family:Georgia,serif;
+            font-size:25px;
+            font-weight:400;
+            margin:7px 0 0;
+          ">Your library</h2>
+        </div>
+
+        <span style="
+          color:#BDBDC3;
+          font-size:11px;
+          border:1px solid #494A50;
+          padding:8px 12px;
+          border-radius:20px;
+        ">${totalNotes} NOTES</span>
+      </div>
+
+      <div style="
+        background:#202125;
+        border:1px solid #414249;
+        border-radius:20px;
+        padding:20px;
+        margin-bottom:25px;
+      ">
+        <div class="eyebrow">CAPTURE A THOUGHT</div>
+
+        <h2 style="
+          color:#F1EEE8;
+          font-family:Georgia,serif;
+          font-size:21px;
+          font-weight:400;
+          margin:10px 0 15px;
+        ">Save something meaningful.</h2>
+
+        <textarea
+          class="field"
+          id="newItem"
+          placeholder="Write your ideas, thoughts or important notes..."
+          style="
+            width:100%;
+            min-height:110px;
+            box-sizing:border-box;
+            resize:vertical;
+            padding:14px;
+            line-height:1.6;
+            margin-bottom:13px;
+          "
+        ></textarea>
+
+        <button
+          class="send"
+          onclick="saveItem('library')"
+          style="
+            width:100%;
+            border-radius:13px;
+            padding:14px;
+          "
+        >
+          + Save to my library
+        </button>
+      </div>
+
+      <div style="margin-bottom:15px;">
+        <div class="eyebrow">YOUR PRIVATE COLLECTION</div>
+      </div>
+
+      <input
+        id="librarySearch"
+        class="field"
+        placeholder="Search your library..."
+        oninput="filterLibrary()"
+        style="
+          width:100%;
+          box-sizing:border-box;
+          margin-bottom:18px;
+        "
+      >
+
+      <div id="libraryNotes">
+        ${
+          totalNotes
+          ? data.library.map((note,i)=>`
+            <div style="
+              background:linear-gradient(145deg,#25262B,#1D1E22);
+              border:1px solid #45464D;
+              border-radius:18px;
+              padding:20px;
+              margin-bottom:13px;
+            ">
+              <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-bottom:14px;
+              ">
+                <span style="
+                  color:#BFC0C6;
+                  font-size:10px;
+                  letter-spacing:2px;
+                ">NOTE ${String(i+1).padStart(2,"0")}</span>
+
+                <span style="
+                  color:#A9A9B0;
+                  font-size:11px;
+                ">✧ SAVED</span>
+              </div>
+
+              <p style="
+                color:#E8E6E1;
+                font-family:Georgia,serif;
+                font-size:17px;
+                line-height:1.65;
+                margin:0;
+                overflow-wrap:anywhere;
+                white-space:pre-wrap;
+              ">${escapeHTML(note.text || note)}</p>
+
+              <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                border-top:1px solid #414249;
+                padding-top:14px;
+                margin-top:17px;
+              ">
+                <span style="
+                  color:#99999f;
+                  font-size:11px;
+                ">${escapeHTML(note.date || "Saved note")}</span>
+
+                <button
+                  class="action"
+                  onclick="removeItem('library',${i})"
+                  style="
+                    color:#D5A0A0;
+                    font-size:11px;
+                    padding:7px 11px;
+                  "
+                >Delete</button>
+              </div>
+            </div>
+          `).join("")
+          : `
+            <div style="
+              background:#202125;
+              border:1px solid #414249;
+              border-radius:20px;
+              padding:35px 20px;
+              text-align:center;
+            ">
+              <div style="
+                font-size:34px;
+                color:#D2D1CD;
+                margin-bottom:14px;
+              ">✧</div>
+
+              <h3 style="
+                color:#F1EEE8;
+                font-family:Georgia,serif;
+                font-weight:400;
+                font-size:21px;
+              ">Your library awaits.</h3>
+
+              <p style="
+                color:#99999f;
+                font-size:12px;
+                line-height:1.7;
+              ">
+                Save your first thought and start building your personal knowledge collection.
+              </p>
+            </div>
+          `
+        }
+      </div>
+
+    </div>
+  `;
 }
 
 else if(current==="History")a.innerHTML=`
