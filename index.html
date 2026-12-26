@@ -1741,6 +1741,79 @@ function collection(el,type){
 let key=type.toLowerCase(),label=type==="Library"?"Save a note":"Add "+(type==="Projects"?"a project":"a goal");
 el.innerHTML=`<div class="eyebrow">YOUR PERSONAL SPACE</div><div class="sectiontop"><h1>${type}</h1><button class="action" onclick="addItem('${key}')">+ Add</button></div><p>${type==="Projects"?"Give your ideas a place to grow.":type==="Goals"?"Small steps. Meaningful progress.":"Keep useful thoughts close."}</p><div class="card"><p>${label}</p><input class="field" id="newItem" placeholder="${type==="Library"?"Write a note...":"Give it a name..."}"><button class="send" onclick="saveItem('${key}')">Save</button></div>${list(data[key],key)}`;
 }
+  function filterLibrary(){
+  const input = document.getElementById("librarySearch");
+  const container = document.getElementById("libraryNotes");
+
+  if(!input || !container) return;
+
+  const query = input.value.toLowerCase().trim();
+
+  const filtered = data.library
+    .map((note,index)=>({note,index}))
+    .filter(item =>
+      String(item.note.text || item.note)
+        .toLowerCase()
+        .includes(query)
+    );
+
+  if(!filtered.length){
+    container.innerHTML = `
+      <div class="card" style="
+        background:#202125;
+        border:1px solid #414249;
+        border-radius:18px;
+        padding:24px;
+        text-align:center;
+        color:#99999f;
+      ">
+        No matching notes found.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = filtered.map(({note,index})=>`
+    <div style="
+      background:linear-gradient(145deg,#25262B,#1D1E22);
+      border:1px solid #45464D;
+      border-radius:18px;
+      padding:20px;
+      margin-bottom:13px;
+    ">
+      <div class="eyebrow" style="margin-bottom:14px;">
+        NOTE ${String(index+1).padStart(2,"0")}
+      </div>
+
+      <p style="
+        color:#E8E6E1;
+        font-family:Georgia,serif;
+        font-size:17px;
+        line-height:1.65;
+        white-space:pre-wrap;
+        overflow-wrap:anywhere;
+      ">${escapeHTML(note.text || note)}</p>
+
+      <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        border-top:1px solid #414249;
+        padding-top:14px;
+      ">
+        <span style="color:#99999f;font-size:11px;">
+          ${escapeHTML(note.date || "Saved note")}
+        </span>
+
+        <button class="action"
+          onclick="removeItem('library',${index})"
+          style="color:#D5A0A0;font-size:11px;">
+          Delete
+        </button>
+      </div>
+    </div>
+  `).join("");
+}
 function addItem(key){document.getElementById("newItem")?.focus()}
 function saveItem(key){let v=document.getElementById("newItem").value.trim();if(!v)return;data[key].push({text:v,date:new Date().toLocaleDateString()});save();render()}
 function list(items,key){if(!items.length)return `<div class="card muted">Nothing here yet. Your space is ready when you are.</div>`;return `<div class="card">${items.map((x,i)=>`<div class="item"><strong>${escapeHTML(x.text||x)}</strong><small>${x.date||""} <button class="action" style="float:right;padding:4px 8px" onclick="removeItem('${key}',${i})">Delete</button></small></div>`).join("")}</div>`}
