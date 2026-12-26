@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { createClient } from "@supabase/supabase-js";
+import { rateLimit } from "express-rate-limit";
 const app = express();
 const supabaseAdmin = createClient(
   process.env.SUPABASE_URL,
@@ -14,7 +15,17 @@ const supabaseAdmin = createClient(
 );
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
+app.set("trust proxy", 1);
 
+const chatLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: {
+    error: "Too many messages. Please try again later."
+  }
+});
 app.get("/", (req, res) => {
   res.json({ status: "LIFE AI backend online" });
 });
@@ -23,7 +34,7 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.post("/api/chat", async (req, res) => {
+app.post("/api/chat", chatLimiter, async (req, res) => {
   console.log("LIFE AI CHAT REQUEST RECEIVED");
   try {
     const { message, history = [], memory = [] } = req.body;
