@@ -402,6 +402,29 @@ function deleteTask(index){
   save();
   render();
 }
+  function openConversation(id){
+  data.conversations = Array.isArray(data.conversations)
+    ? data.conversations
+    : [];
+
+  const conversation = data.conversations.find(
+    c => String(c.id) === String(id)
+  );
+
+  if(!conversation){
+    alert("Conversation not found.");
+    return;
+  }
+
+  data.activeConversationId = conversation.id;
+
+  data.messages = Array.isArray(conversation.messages)
+    ? [...conversation.messages]
+    : [];
+
+  save();
+  showPage("Assistant");
+}
 function render(){
 nav();let a=document.getElementById("app");
 if(current==="Assistant"){
@@ -532,7 +555,29 @@ else if(current==="Organizer"){
     </div>`;
 }
 else if(current==="Projects"||current==="Goals"||current==="Library")collection(a,current);
-else if(current==="History")a.innerHTML=`<div class="eyebrow">YOUR ACTIVITY</div><h1>Conversation history</h1><p>Return to previous conversations.</p>${list(data.history,"history")}`;
+else if(current==="History")a.innerHTML=`
+<div class="eyebrow">YOUR ACTIVITY</div>
+<h1>Conversation history</h1>
+<p>Return to your previous conversations.</p>
+
+<div class="card">
+  <h2>All conversations</h2>
+
+  ${Array.isArray(data.conversations) && data.conversations.length
+    ? data.conversations.map(c=>`
+      <div class="card" style="margin-bottom:12px;">
+        <h3>${escapeHTML(c.title || "New conversation")}</h3>
+        <p class="muted">${escapeHTML(c.date || "")}</p>
+        <p class="muted">${(c.messages || []).length} messages</p>
+
+        <button class="action" onclick="openConversation('${c.id}')">
+          Open conversation →
+        </button>
+      </div>
+    `).join("")
+    : "<p class='muted'>No conversations yet.</p>"
+  }
+</div>`;
   else if(current==="Memory")a.innerHTML=`
 <div class="eyebrow">YOUR PERSONAL INTELLIGENCE</div>
 <h1>What LIFE AI remembers.</h1>
