@@ -163,7 +163,36 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   color:#85858c;
   margin:25px 0 12px;
 }
+.nav-group{
+  margin-top:26px;
+}
 
+.nav-group:first-child{
+  margin-top:0;
+}
+
+.nav-heading{
+  font-size:10px !important;
+  letter-spacing:3px;
+  color:#85858c !important;
+  margin:0 0 12px !important;
+  padding-left:10px;
+}
+
+.nav{
+  min-height:46px;
+  box-sizing:border-box;
+}
+
+.nav.active{
+  background:linear-gradient(100deg,#35363c,#28292e);
+  border-color:#505158;
+  color:#fff;
+}
+
+.nav.active span{
+  color:#e0ddd5;
+}
 .nav{
   width:100%;
   display:flex;
@@ -374,7 +403,43 @@ function goBack(){
   render();
 }
 function toggleMenuIfOpen(){document.getElementById("drawer").classList.remove("open")}
-function nav(){document.getElementById("navs").innerHTML=pages.map((p,i)=>`<button class="nav ${current===p?"active":""}" onclick="showPage('${p}')"><span>${icons[i]}</span>${p==="Subscription"?"Subscription & Benefits":p}</button>`).join("")}
+function nav(){
+  const groups = [
+    {
+      title: "NAVIGATION",
+      pages: ["Assistant", "Organizer"]
+    },
+    {
+      title: "PERSONAL SPACE",
+      pages: ["Projects", "Goals", "Library", "History", "Memory"]
+    },
+    {
+      title: "ACCOUNT",
+      pages: ["Subscription", "Settings", "Privacy"]
+    }
+  ];
+
+  const navs = document.getElementById("navs");
+
+  navs.innerHTML = groups.map(group => `
+    <div class="nav-group">
+      <p class="muted nav-heading">${group.title}</p>
+      ${group.pages.map(p => {
+        const i = pages.indexOf(p);
+
+        return `
+          <button
+            class="nav ${current === p ? "active" : ""}"
+            onclick="showPage('${p}')"
+          >
+            <span>${icons[i]}</span>
+            ${p === "Subscription" ? "Subscription & Benefits" : p}
+          </button>
+        `;
+      }).join("")}
+    </div>
+  `).join("");
+}
   function editMemory(index){
   const updated = prompt("Edit this memory:", data.memory[index]);
 
