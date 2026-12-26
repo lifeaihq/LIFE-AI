@@ -37,7 +37,7 @@ app.get("/health", (req, res) => {
 app.post("/api/chat", chatLimiter, async (req, res) => {
   console.log("LIFE AI CHAT REQUEST RECEIVED");
   try {
-    const { message, history = [], memory = [] } = req.body;
+    const { message, history = [] } = req.body;
 
     if (!process.env.GEMINI_API_KEY) {
       return res.status(500).json({
@@ -55,34 +55,37 @@ const token = authHeader.startsWith("Bearer ")
   ? authHeader.slice(7)
   : "";
 
-if(!token){
-  return res.status(401).json({
-    error: "Authentication required."
-  });
-}
+let archivedConversations = [];
+let userMemory = [];
 
-const { data: userData, error: authError } =
-  await supabaseAdmin.auth.getUser(token);
+if(token){
+  const { data: userData, error: authError } =
+    await supabaseAdmin.auth.getUser(token);
 
-if(authError || !userData.user){
-  return res.status(401).json({
-    error: "Invalid session."
-  });
-}
+  if(authError || !userData?.user){
+    return res.status(401).json({
+      error: "Invalid session."
+    });
+  }
 
-const { data: cloudRecord, error: cloudError } =
-  await supabaseAdmin
-    .from("lifeai_data")
-    .select("data")
-    .eq("user_id", userData.user.id)
-    .maybeSingle();
+  const { data: cloudRecord, error: cloudError } =
+    await supabaseAdmin
+      .from("lifeai_data")
+      .select("data")
+      .eq("user_id", userData.user.id)
+      .maybeSingle();
 
-if(cloudError) throw cloudError;
+  if(cloudError) throw cloudError;
 
-const archivedConversations =
-  Array.isArray(cloudRecord?.data?.conversations)
-    ? cloudRecord.data.conversations
+  archivedConversations =
+    Array.isArray(cloudRecord?.data?.conversations)
+      ? cloudRecord.data.conversations
+      : [];
+  userMemory =
+  Array.isArray(cloudRecord?.data?.memory)
+    ? cloudRecord.data.memory
     : [];
+}
 const queryWords = message
   .toLowerCase()
   .split(/[^a-zăâîșț0-9]+/i)
@@ -148,11 +151,11 @@ const safeRecall = archivedConversations
           text: "You are LIFE AI, a premium personal AI assistant. Be intelligent, natural, friendly, calm and professional. Always respond in the same language as the user. If the user writes in Romanian, respond in Romanian. Understand conversation context, provide accurate and practical answers, explain complex topics simply, and never invent information. Be helpful, thoughtful and solution-oriented. Your identity is LIFE AI, a reliable assistant designed to make everyday life easier."
         }]
       },
-      contents: [...(Array.isArray(memory) && memory.length
+      contents: [...(userMemory.length
   ? [{
       role: "user",
       parts: [{
-        text: "Important information to remember about the user:\n" + memory.join("\n")
+        text: "Important information to remember about the user:\n" + userMemory.join("\n")
       }]
     }]
   : []),
