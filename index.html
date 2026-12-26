@@ -275,7 +275,23 @@ function nav(){document.getElementById("navs").innerHTML=pages.map((p,i)=>`<butt
   save();
   render();
 }
+function addMemory(){
+  const input = document.getElementById("memoryInput");
+  const value = input.value.trim();
 
+  if(!value) {
+    alert("Please enter a memory.");
+    return;
+  }
+
+  data.memory = Array.isArray(data.memory)
+    ? data.memory : [];
+
+  data.memory.push(value);
+
+  save();
+  render();
+}
 function deleteMemory(index){
   if(!confirm("Delete this memory?")) return;
 
