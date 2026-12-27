@@ -209,6 +209,28 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   border-color:rgba(220,225,235,.4);
   background:rgba(255,255,255,.04);
 }
+  .copy-icon{
+  font-size:17px;
+  line-height:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.message-copy{
+  width:34px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  background:transparent;
+}
+
+.message-copy.copied{
+  color:#E5E5E8;
+  border-color:rgba(220,225,235,.35);
+}
   /* LIFE AI — Premium Thinking Indicator */
 
 .ai-thinking{
@@ -3101,11 +3123,14 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
   if(!message) return;
 
   navigator.clipboard.writeText(message.innerText).then(()=>{
-    button.textContent = "Copied ✓";
+    button.innerHTML = `<span class="copy-icon">✓</span>`;
+    button.classList.add("copied");
 
     setTimeout(()=>{
-      button.textContent = "Copy";
+      button.innerHTML = `<span class="copy-icon">⧉</span>`;
+      button.classList.remove("copied");
     }, 1800);
+
   }).catch(error=>{
     console.error("Copy failed:", error);
   });
