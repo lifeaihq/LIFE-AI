@@ -3660,6 +3660,63 @@ if (!lastMessage) return;
     button.classList.remove("regenerating");
   }
 }
+  /* LIFE AI — SMART SCROLL CORE */
+
+let lifeAISmartScroll = {
+  isFollowing: true,
+  threshold: 100
+};
+
+function getLifeAIChatContainer() {
+  return document.getElementById("chatMessages");
+}
+
+function lifeAICheckScrollPosition() {
+  const chat = getLifeAIChatContainer();
+
+  if (!chat) return;
+
+  const distanceFromBottom =
+    chat.scrollHeight -
+    chat.scrollTop -
+    chat.clientHeight;
+
+  lifeAISmartScroll.isFollowing =
+    distanceFromBottom <= lifeAISmartScroll.threshold;
+}
+
+function lifeAISmartScrollToBottom(force = false) {
+  const chat = getLifeAIChatContainer();
+
+  if (!chat) return;
+
+  if (!force && !lifeAISmartScroll.isFollowing) return;
+
+  chat.scrollTo({
+    top: chat.scrollHeight,
+    behavior: "smooth"
+  });
+}
+
+function lifeAIInitSmartScroll() {
+  const chat = getLifeAIChatContainer();
+
+  if (!chat || chat.dataset.smartScrollReady === "true") return;
+
+  chat.dataset.smartScrollReady = "true";
+
+  chat.addEventListener(
+    "scroll",
+    lifeAICheckScrollPosition,
+    { passive: true }
+  );
+
+  chat.addEventListener(
+    "touchend",
+    lifeAICheckScrollPosition,
+    { passive: true }
+  );
+}
 function openAuth(){document.getElementById("modal").classList.add("open")}
 function closeAuth(){document.getElementById("modal").classList.remove("open")}
 function switchAuth(){register=!register;document.getElementById("authTitle").textContent=register?"Create your account":"Welcome back";document.getElementById("authSwitch").textContent=register?"Already have an account? Sign in":"Create an account"}
