@@ -3281,9 +3281,10 @@ messageGroup.appendChild(assistantMessage);
 messageGroup.appendChild(messageActions);
 chat.appendChild(messageGroup);
 
-assistantMessage.scrollIntoView({
-  behavior: "smooth",
-  block: "end"
+lifeAISmartScrollToBottom(true);
+
+requestAnimationFrame(() => {
+  lifeAISmartScrollToBottom(true);
 });
 
   data.messages = Array.isArray(data.messages) ? data.messages : [];
