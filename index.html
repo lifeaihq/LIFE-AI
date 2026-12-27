@@ -1323,7 +1323,10 @@ if(current==="Assistant"){
     `;
 
   lifeAIInitSmartScroll();
+
+requestAnimationFrame(() => {
   lifeAISmartScrollToBottom(true);
+});
 }
 
 else if(current==="Organizer"){
