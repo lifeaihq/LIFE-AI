@@ -171,7 +171,55 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   -webkit-text-fill-color:#929197;
   margin-top:9px;
 }
+/* LIFE AI PREMIUM BRAND */
 
+.sidebar .life-brand{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  margin-bottom:38px;
+  padding:12px 0 18px;
+}
+
+.sidebar .life-emblem{
+  width:112px;
+  height:64px;
+  overflow:visible;
+  margin-bottom:8px;
+  filter:drop-shadow(0 0 9px rgba(220,225,240,.22));
+}
+
+.sidebar .life-brand-name{
+  font-family:Georgia,serif;
+  font-size:29px;
+  font-weight:400;
+  letter-spacing:7px;
+  padding-left:7px;
+  background:linear-gradient(
+    110deg,
+    #777982,
+    #FFFFFF,
+    #A5A7B0,
+    #F9F9FA,
+    #777982
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 18px rgba(220,220,235,.12);
+}
+
+.sidebar .life-brand small{
+  display:block;
+  font-family:Arial,sans-serif;
+  font-size:8px;
+  font-weight:400;
+  letter-spacing:3px;
+  color:#A6A7AE;
+  margin-top:10px;
+  -webkit-text-fill-color:#A6A7AE;
+}
 .sidebar .muted{
   font-size:10px;
   letter-spacing:3px;
@@ -293,7 +341,43 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
 
 <div id="drawer" onclick="if(event.target===this)toggleMenu()">
 <div class="sidebar">
-<div class="logo">LIFE AI<small>YOUR PERSONAL SPACE</small></div>
+<div class="logo life-brand">
+
+  <svg class="life-emblem" viewBox="0 0 180 100">
+    <defs>
+      <linearGradient id="lifeChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#656873"/>
+        <stop offset="18%" stop-color="#FFFFFF"/>
+        <stop offset="35%" stop-color="#9B9DA6"/>
+        <stop offset="50%" stop-color="#FFFFFF"/>
+        <stop offset="68%" stop-color="#777A84"/>
+        <stop offset="85%" stop-color="#F8F8FA"/>
+        <stop offset="100%" stop-color="#777982"/>
+      </linearGradient>
+      <filter id="lifeGlow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <path
+      d="M25 50 C25 13 65 8 90 50 C115 92 155 87 155 50 C155 13 115 8 90 50 C65 92 25 87 25 50Z"
+      fill="none"
+      stroke="url(#lifeChrome)"
+      stroke-width="8"
+      stroke-linecap="round"
+      filter="url(#lifeGlow)"
+    />
+  </svg>
+
+  <span class="life-brand-name">LIFE AI</span>
+
+  <small>YOUR PERSONAL INTELLIGENCE</small>
+
+</div>
 
 <div id="navs"></div>
 <div class="card" style="margin-top:28px">
