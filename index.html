@@ -3538,6 +3538,106 @@ if(
     button.classList.remove("regenerating");
   }
 }
+  async function continueAIMessage({
+  button,
+  assistantMessage,
+  conversationId
+}) {
+  if (button.disabled) return;
+
+  const conversation = data.conversations.find(
+    c => c.id === conversationId
+  );
+
+  if (!conversation) return;
+
+  const lastMessage = conversation.messages[
+    conversation.messages.length - 1
+  ];
+
+  if (!lastMessage || lastMessage.role !== "assistant") return;
+
+  const previousText = lastMessage.content;
+
+  button.disabled = true;
+  button.classList.add("regenerating");
+
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const accessToken = sessionData.session?.access_token;
+
+    const headers = {
+      "Content-Type": "application/json"
+    };
+
+    if (accessToken) {
+      headers.Authorization = "Bearer " + accessToken;
+    }
+
+    const response = await fetch(
+      "https://life-ai-backend-6xc3.onrender.com/api/chat",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          message: "Continue your previous response from exactly where you stopped. Do not repeat anything. Continue naturally.",
+          history: conversation.messages,
+          memory: data.memory || [],
+          stream: true
+        })
+      }
+    );
+
+    if (!response.ok || !response.body) {
+      throw new Error("Continue request failed.");
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    let continuedText = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+
+      if (done) break;
+
+      continuedText += decoder.decode(value, { stream: true });
+
+      assistantMessage.innerHTML = DOMPurify.sanitize(
+        marked.parse(previousText + continuedText)
+      );
+    }
+
+    continuedText += decoder.decode();
+
+    if (!continuedText.trim()) {
+      throw new Error("Empty continuation.");
+    }
+
+    lastMessage.content = previousText + continuedText;
+
+    assistantMessage.innerHTML = DOMPurify.sanitize(
+      marked.parse(lastMessage.content)
+    );
+
+    data.messages = conversation.messages.map(message => ({
+      role: message.role,
+      content: message.content
+    }));
+
+    save();
+
+  } catch (error) {
+    console.error("Continue error:", error);
+    alert("Unable to continue the response. Please try again.");
+  } finally {
+    button.disabled = false;
+    button.classList.remove("regenerating");
+  }
+}
 function openAuth(){document.getElementById("modal").classList.add("open")}
 function closeAuth(){document.getElementById("modal").classList.remove("open")}
 function switchAuth(){register=!register;document.getElementById("authTitle").textContent=register?"Create your account":"Welcome back";document.getElementById("authSwitch").textContent=register?"Already have an account? Sign in":"Create an account"}
