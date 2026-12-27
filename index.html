@@ -209,6 +209,35 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   border-color:rgba(220,225,235,.4);
   background:rgba(255,255,255,.04);
 }
+  /* LIFE AI — Message Actions */
+
+.message-actions{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin:7px 0 15px 4px;
+}
+
+.message-actions .message-copy{
+  margin:0;
+  width:34px;
+  height:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+
+.message-copy.regenerating .copy-icon{
+  display:inline-block;
+  animation:regenerateSpin .8s linear infinite;
+}
+
+@keyframes regenerateSpin{
+  to{
+    transform:rotate(360deg);
+  }
+}
   .copy-icon{
   font-size:17px;
   line-height:1;
@@ -3383,6 +3412,132 @@ if(
   } finally {
     box.disabled = false;
     box.focus();
+  }
+}
+  async function regenerateAIMessage({
+  button,
+  assistantMessage,
+  copyButton,
+  prompt,
+  conversationId
+}) {
+  if (button.disabled) return;
+
+  button.disabled = true;
+  copyButton.style.display = "none";
+  button.classList.add("regenerating");
+
+  assistantMessage.className = "assistant-thinking-container";
+  assistantMessage.innerHTML = `
+    <div class="ai-thinking">
+      <span class="ai-thinking-symbol"></span>
+      <span>LIFE AI is thinking</span>
+    </div>
+  `;
+
+  try {
+    const conversation = data.conversations.find(
+      c => c.id === conversationId
+    );
+
+    if (!conversation) {
+      throw new Error("Conversation not found.");
+    }
+
+    const assistantIndex = conversation.messages.length - 1;
+    const previousAssistant = conversation.messages[assistantIndex];
+
+    if (!previousAssistant || previousAssistant.role !== "assistant") {
+      throw new Error("Assistant response not found.");
+    }
+
+    const history = conversation.messages.slice(0, -2);
+
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const accessToken = sessionData.session?.access_token;
+
+    const headers = {
+      "Content-Type": "application/json"
+    };
+
+    if (accessToken) {
+      headers.Authorization = "Bearer " + accessToken;
+    }
+
+    const response = await fetch(
+      "https://life-ai-backend-6xc3.onrender.com/api/chat",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          message: prompt,
+          history,
+          memory: data.memory || [],
+          stream: true
+        })
+      }
+    );
+
+    if (!response.ok || !response.body) {
+      throw new Error("Regeneration failed.");
+    }
+
+    assistantMessage.className = "chat-message assistant";
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+
+    let replyText = "";
+
+    while (true) {
+      const { value, done } = await reader.read();
+
+      if (done) break;
+
+      replyText += decoder.decode(value, { stream: true });
+
+      assistantMessage.innerHTML = DOMPurify.sanitize(
+        marked.parse(replyText)
+      );
+    }
+
+    replyText += decoder.decode();
+
+    if (!replyText.trim()) {
+      throw new Error("Empty AI response.");
+    }
+
+    conversation.messages[assistantIndex].content = replyText;
+
+    const activeConversation = data.conversations.find(
+      c => c.id === data.activeConversationId
+    );
+
+    if (activeConversation?.id === conversationId) {
+      const index = data.messages.findLastIndex(
+        m => m.role === "assistant"
+      );
+
+      if (index !== -1) {
+        data.messages[index].content = replyText;
+      }
+    }
+
+    assistantMessage.innerHTML = DOMPurify.sanitize(
+      marked.parse(replyText)
+    );
+
+    copyButton.style.display = "flex";
+    save();
+
+  } catch (error) {
+    console.error("Regeneration error:", error);
+    assistantMessage.textContent = "Unable to regenerate. Please try again.";
+  } finally {
+    button.disabled = false;
+    button.classList.remove("regenerating");
   }
 }
 function openAuth(){document.getElementById("modal").classList.add("open")}
