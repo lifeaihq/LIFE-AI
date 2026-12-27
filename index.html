@@ -184,6 +184,31 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   border-radius:5px 19px 19px 19px;
   box-shadow:0 8px 28px rgba(0,0,0,.10);
 }
+  .message-group{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+}
+
+.message-copy{
+  background:transparent;
+  border:1px solid rgba(220,225,235,.12);
+  color:rgba(220,225,235,.65);
+  border-radius:8px;
+  padding:6px 11px;
+  margin:7px 0 15px 4px;
+  font-size:11px;
+  letter-spacing:.5px;
+  cursor:pointer;
+  transition:all .2s ease;
+}
+
+.message-copy:hover{
+  color:#F1F1F4;
+  border-color:rgba(220,225,235,.4);
+  background:rgba(255,255,255,.04);
+}
   /* LIFE AI — Premium Thinking Indicator */
 
 .ai-thinking{
@@ -3069,6 +3094,22 @@ function saveItem(key){let v=document.getElementById("newItem").value.trim();if(
 function list(items,key){if(!items.length)return `<div class="card muted">Nothing here yet. Your space is ready when you are.</div>`;return `<div class="card">${items.map((x,i)=>`<div class="item"><strong>${escapeHTML(x.text||x)}</strong><small>${x.date||""} <button class="action" style="float:right;padding:4px 8px" onclick="removeItem('${key}',${i})">Delete</button></small></div>`).join("")}</div>`}
 function removeItem(key,i){data[key].splice(i,1);save();render()}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+  function copyAIMessage(button){
+  const messageGroup = button.closest(".message-group");
+  const message = messageGroup.querySelector(".chat-message.assistant");
+
+  if(!message) return;
+
+  navigator.clipboard.writeText(message.innerText).then(()=>{
+    button.textContent = "Copied ✓";
+
+    setTimeout(()=>{
+      button.textContent = "Copy";
+    }, 1800);
+  }).catch(error=>{
+    console.error("Copy failed:", error);
+  });
+}
 async function sendMessage(){
   const box = document.getElementById("message");
   const chat = document.getElementById("chatMessages");
