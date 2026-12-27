@@ -197,79 +197,102 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
 }
 
 
-/* LIFE AI — Floating Glass Composer */
+
+/* LIFE AI — Ultra Premium Liquid Glass Composer */
 
 .chat-composer{
   position:fixed;
   bottom:0;
   left:0;
   right:0;
-  padding:8px 14px calc(9px + env(safe-area-inset-bottom));
+  padding:7px 13px calc(9px + env(safe-area-inset-bottom));
   background:transparent;
   border:0;
   z-index:100;
 }
 
 .composer-shell{
+  position:relative;
   max-width:680px;
   margin:0 auto;
   padding:7px 12px 8px;
-  background:rgba(35,36,42,.58);
-  border:1px solid rgba(210,215,230,.16);
-  border-radius:24px;
+  overflow:hidden;
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,.105),
+    rgba(255,255,255,.025) 38%,
+    rgba(20,21,27,.48) 78%,
+    rgba(255,255,255,.055)
+  );
+  border:1px solid rgba(225,230,245,.22);
+  border-radius:25px;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.045),
-    0 5px 22px rgba(0,0,0,.16);
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
+    inset 0 1px 1px rgba(255,255,255,.19),
+    inset 0 -1px 1px rgba(0,0,0,.20),
+    0 8px 28px rgba(0,0,0,.18),
+    0 0 18px rgba(210,220,245,.045);
+  backdrop-filter:blur(28px) saturate(155%);
+  -webkit-backdrop-filter:blur(28px) saturate(155%);
 }
 
 .chat-composer textarea{
   display:block;
   width:100%;
+  height:38px;
   min-height:38px;
-  max-height:110px;
+  max-height:120px;
+  overflow-y:hidden;
   resize:none;
-  color:#F1F0ED;
+  color:#F5F5F7;
   font-size:16px;
-  line-height:1.5;
+  line-height:1.45;
   background:transparent;
   border:0;
   outline:none;
   padding:5px 3px 7px;
+  transition:height .16s ease;
 }
 
 .chat-composer textarea::placeholder{
-  color:#92949E;
+  color:rgba(220,222,232,.58);
 }
 
 .chat-composer .chatrow{
   padding-top:5px;
-  border-top:1px solid rgba(210,215,230,.09);
+  border-top:1px solid rgba(225,230,245,.12);
   gap:8px;
 }
 
 .chat-composer .muted{
   font-size:8px;
   letter-spacing:1.2px;
-  color:#92949E;
+  color:#B5B7C1;
 }
 
 .chat-composer .action{
   border-radius:20px;
   padding:8px 11px;
   font-size:11px;
-  border-color:rgba(210,215,230,.16);
+  border-color:rgba(225,230,245,.22);
 }
 
 .chat-composer .send{
   border-radius:50px;
   padding:9px 15px;
-  background:linear-gradient(120deg,#F0F0F2,#AEB0BA);
+  background:linear-gradient(
+    125deg,
+    #FFFFFF,
+    #D5D6DE 55%,
+    #AEB0BB
+  );
   color:#17181D;
   font-size:12px;
   font-weight:600;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.8),
+    0 2px 9px rgba(0,0,0,.16);
 }
+
 
 
 #reply{
