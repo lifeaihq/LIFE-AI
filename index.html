@@ -3451,7 +3451,7 @@ if(
       throw new Error("Assistant response not found.");
     }
 
-    const history = conversation.messages.slice(0, -2);
+    const history = conversation.messages.slice(0, assistantIndex - 1);
 
     const { data: sessionData } =
       await supabaseClient.auth.getSession();
