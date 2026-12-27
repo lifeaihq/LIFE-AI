@@ -187,20 +187,90 @@ const safeRecall = archivedConversations
   }
 );
 
-const geminiData = await geminiResponse.json();
+const streamRequested = req.body.stream === true;
 
 if (!geminiResponse.ok) {
+  const errorText = await geminiResponse.text();
+  let geminiError = {};
+
+  try {
+    geminiError = JSON.parse(errorText);
+  } catch {}
+
   throw new Error(
-    geminiData.error?.message || "Gemini request failed"
+    geminiError.error?.message || "Gemini request failed"
   );
 }
 
-const reply = geminiData.candidates?.[0]?.content?.parts
-  ?.map(part => part.text || "")
-  .join("");
+if (streamRequested) {
+  res.setHeader("Content-Type", "text/plain; charset=utf-8");
+  res.setHeader("Cache-Control", "no-cache, no-transform");
+  res.setHeader("Connection", "keep-alive");
+  res.setHeader("X-Accel-Buffering", "no");
+  res.flushHeaders?.();
+}
+
+const reader = geminiResponse.body.getReader();
+const decoder = new TextDecoder();
+
+let buffer = "";
+let reply = "";
+
+function processGeminiEvent(event) {
+  const data = event
+    .split(/\r?\n/)
+    .filter(line => line.startsWith("data:"))
+    .map(line => line.slice(5).trim())
+    .join("");
+
+  if (!data || data === "[DONE]") return;
+
+  try {
+    const chunk = JSON.parse(data);
+
+    const text = chunk.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("") || "";
+
+    if (text) {
+      reply += text;
+
+      if (streamRequested) {
+        res.write(text);
+      }
+    }
+  } catch (error) {
+    console.error("Gemini stream parsing error:", error.message);
+  }
+}
+
+while (true) {
+  const { value, done } = await reader.read();
+
+  if (done) break;
+
+  buffer += decoder.decode(value, { stream: true });
+
+  const events = buffer.split(/\r?\n\r?\n/);
+  buffer = events.pop() || "";
+
+  for (const event of events) {
+    processGeminiEvent(event);
+  }
+}
+
+buffer += decoder.decode();
+
+if (buffer.trim()) {
+  processGeminiEvent(buffer);
+}
 
 if (!reply) {
   throw new Error("Gemini returned an empty response.");
+}
+
+if (streamRequested) {
+  return res.end();
 }
 
 res.json({ reply });
