@@ -819,36 +819,60 @@ if(current==="Assistant"){
 
         ${(!data.messages || data.messages.length === 0) ? `
           <div id="welcomeHero" style="
-            text-align:center;
-            padding:100px 10px 40px;
-            margin:auto 0;
-          ">
-            <div style="
-              color:#99999f;
-              letter-spacing:6px;
-              font-size:11px;
-              margin-bottom:22px;
-            ">A MORE INTELLIGENT WAY TO LIVE</div>
+  text-align:center;
+  padding:100px 10px 50px;
+  margin:auto 0;
+">
 
-            <h1 style="
-              font-family:Impact,'Arial Black',sans-serif;
-              font-size:48px;
-              line-height:1.05;
-              letter-spacing:-1px;
-              color:#F1EEE8;
-              transform:skew(-4deg);
-              margin:0;
-            ">
-              YOUR LIFE.<br>
-              IN BETTER FOCUS.
-            </h1>
+  <div style="
+    font-family:Arial,sans-serif;
+    color:#A6A7AE;
+    letter-spacing:4px;
+    font-size:9px;
+    margin-bottom:30px;
+  ">LIFE AI / PERSONAL INTELLIGENCE</div>
 
-            <p style="
-              color:#99999f;
-              font-size:14px;
-              margin-top:22px;
-            ">Your personal intelligence starts here.</p>
-          </div>
+  <h1 style="
+    font-family:Georgia,serif;
+    font-size:clamp(34px,8vw,48px);
+    font-weight:400;
+    line-height:1.2;
+    letter-spacing:1px;
+    margin:0;
+    background:linear-gradient(
+      110deg,
+      #858791,
+      #FFFFFF,
+      #B9BBC4,
+      #F8F8FA,
+      #858791
+    );
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:0 0 22px rgba(220,225,240,.12);
+  ">
+    BEYOND ORDINARY<br>
+    <span style="font-style:italic;">INTELLIGENCE.</span>
+  </h1>
+
+  <div style="
+    width:48px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,#D1D2D8,transparent);
+    margin:28px auto;
+  "></div>
+
+  <p style="
+    color:#A6A7AE;
+    font-family:Georgia,serif;
+    font-size:15px;
+    letter-spacing:.3px;
+    margin:0;
+  ">A more thoughtful way to navigate life.</p>
+
+</div>
+            
         ` : ""}
 
         ${(data.messages || []).map(m=>`
