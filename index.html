@@ -13,8 +13,33 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,-apple-s
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 19px;position:sticky;top:0;background:#111214f5;z-index:5}
-.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:2px}
-.logo small{font:9px Arial;display:block;letter-spacing:3px;color:var(--muted);margin-top:3px}
+header .logo{
+  font-family:Georgia,serif;
+  font-size:24px;
+  font-weight:400;
+  letter-spacing:4px;
+  background:linear-gradient(
+    110deg,
+    #858791,
+    #FFFFFF,
+    #B9BBC4,
+    #F8F8FA,
+    #858791
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 15px rgba(220,225,240,.12);
+}
+
+header .logo small{
+  display:block;
+  font:8px Arial,sans-serif;
+  letter-spacing:2.5px;
+  color:#A6A7AE;
+  -webkit-text-fill-color:#A6A7AE;
+  margin-top:5px;
+}
 .iconbtn{background:none;border:1px solid var(--line);color:var(--white);border-radius:12px;width:42px;height:42px;font-size:19px}
 main{max-width:760px;margin:auto;padding:28px 19px 110px}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
