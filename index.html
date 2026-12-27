@@ -3162,6 +3162,7 @@ async function auth(){
 render();
 </script>
   
+
 <script>
 /* LIFE AI — Dynamic Expanding Composer */
 
@@ -3184,14 +3185,24 @@ if (lifeAIComposer) {
         : "hidden";
   }
 
-  lifeAIComposer.addEventListener(
-    "input",
-    resizeLifeAIComposer
-  );
+  lifeAIComposer.addEventListener("input", resizeLifeAIComposer);
+
+  lifeAIComposer.addEventListener("change", resizeLifeAIComposer);
+
+  lifeAIComposer.addEventListener("keyup", resizeLifeAIComposer);
+
+  lifeAIComposer.addEventListener("cut", () => {
+    setTimeout(resizeLifeAIComposer, 0);
+  });
+
+  lifeAIComposer.addEventListener("paste", () => {
+    setTimeout(resizeLifeAIComposer, 0);
+  });
 
   resizeLifeAIComposer();
 }
 </script>
+
 
 </body>
 </html>
