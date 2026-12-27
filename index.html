@@ -3702,7 +3702,11 @@ function lifeAISmartScrollToBottom(force = false) {
 
   if (!force && !lifeAISmartScroll.isFollowing) return;
 
-  chat.scrollTop = chat.scrollHeight;
+  requestAnimationFrame(() => {
+    if (!force && !lifeAISmartScroll.isFollowing) return;
+
+    chat.scrollTop = chat.scrollHeight;
+  });
 }
 
 function lifeAIInitSmartScroll() {
