@@ -138,7 +138,7 @@ const safeRecall = archivedConversations
       : [];
 
     const geminiResponse = await fetch(
-  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+  "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:streamGenerateContent?alt=sse",
   {
     method: "POST",
     headers: {
