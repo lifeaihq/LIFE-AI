@@ -2942,8 +2942,11 @@ if(!activeConversation){
 }
 
 const conversationHistory = [...activeConversation.messages];
-  box.value = "";
-  box.disabled = true;
+
+box.value = "";
+box.style.height = "38px";
+box.style.overflowY = "hidden";
+box.disabled = true;
 
   const userMessage = document.createElement("div");
   userMessage.className = "chat-message user";
