@@ -3164,6 +3164,7 @@ render();
   
 
 
+
 <script>
 /* LIFE AI — Dynamic Expanding Composer */
 
@@ -3171,30 +3172,29 @@ const lifeAIComposer = document.getElementById("message");
 
 if (lifeAIComposer) {
   function resizeLifeAIComposer() {
-    if (!lifeAIComposer.value.trim()) {
+    requestAnimationFrame(() => {
       lifeAIComposer.style.height = "38px";
-      lifeAIComposer.style.overflowY = "hidden";
-      return;
-    }
 
-    lifeAIComposer.style.height = "38px";
+      const height = Math.min(
+        lifeAIComposer.scrollHeight,
+        120
+      );
 
-    const newHeight = Math.min(
-      lifeAIComposer.scrollHeight,
-      120
-    );
-
-    lifeAIComposer.style.height = newHeight + "px";
-    lifeAIComposer.style.overflowY =
-      lifeAIComposer.scrollHeight > 120 ? "auto" : "hidden";
+      lifeAIComposer.style.height = height + "px";
+      lifeAIComposer.style.overflowY =
+        height >= 120 ? "auto" : "hidden";
+    });
   }
 
   lifeAIComposer.addEventListener("input", resizeLifeAIComposer);
-  lifeAIComposer.addEventListener("change", resizeLifeAIComposer);
+  lifeAIComposer.addEventListener("keyup", resizeLifeAIComposer);
+
+  lifeAIComposer.addEventListener("focus", resizeLifeAIComposer);
 
   resizeLifeAIComposer();
 }
 </script>
+
 
 
 
