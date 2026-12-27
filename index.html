@@ -3201,11 +3201,31 @@ copyButton.className = "message-copy";
 copyButton.innerHTML = `<span class="copy-icon">⧉</span>`;
 copyButton.setAttribute("aria-label", "Copy response");
 copyButton.style.display = "none";
-
+const regenerateButton = document.createElement("button");
+regenerateButton.className = "message-copy";
+regenerateButton.innerHTML = `<span class="copy-icon">⟳</span>`;
+regenerateButton.setAttribute("aria-label", "Regenerate response");
+regenerateButton.style.display = "none";
 copyButton.onclick = () => copyAIMessage(copyButton);
+regenerateButton.onclick = () => {
+  regenerateAIMessage({
+    button: regenerateButton,
+    assistantMessage,
+    copyButton,
+    prompt: v,
+    conversationId: activeConversation.id
+  });
+};
+const messageActions = document.createElement("div");
+messageActions.className = "message-actions";
+
+
+
+messageActions.appendChild(copyButton);
+messageActions.appendChild(regenerateButton);
 
 messageGroup.appendChild(assistantMessage);
-messageGroup.appendChild(copyButton);
+messageGroup.appendChild(messageActions);
 chat.appendChild(messageGroup);
 
 assistantMessage.scrollIntoView({
@@ -3309,6 +3329,7 @@ if(!replyText.trim()){
   throw new Error("Empty AI response.");
 }
     copyButton.style.display = "block";
+    regenerateButton.style.display = "flex";
     const rememberMatch = v.match(
       /(?:ține minte că|remember that)\s*(.+)/i
     );
