@@ -3105,7 +3105,12 @@ box.disabled = true;
 
   const assistantMessage = document.createElement("div");
   assistantMessage.className = "chat-message assistant";
-  assistantMessage.textContent = "Thinking...";
+  assistantMessage.innerHTML = `
+  <div class="ai-thinking">
+    <span class="ai-thinking-symbol"></span>
+    <span>LIFE AI is thinking</span>
+  </div>
+`;
   chat.appendChild(assistantMessage);
 
   assistantMessage.scrollIntoView({
