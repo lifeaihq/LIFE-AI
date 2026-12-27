@@ -196,21 +196,86 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   }
 }
 
+/* LIFE AI — Ultra Premium Composer */
+
 .chat-composer{
   position:fixed;
   bottom:0;
   left:0;
   right:0;
-  background:#17181b;
-  border-top:1px solid var(--line);
-  padding:12px 18px calc(18px + env(safe-area-inset-bottom));
+  padding:12px 16px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(
+    180deg,
+    rgba(11,12,15,.88),
+    rgba(11,12,15,.98)
+  );
+  border-top:1px solid rgba(210,215,230,.10);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
   z-index:100;
 }
 
+.composer-shell{
+  max-width:760px;
+  margin:0 auto;
+  padding:13px 15px 11px;
+  background:linear-gradient(
+    145deg,
+    rgba(39,40,47,.94),
+    rgba(20,21,26,.98)
+  );
+  border:1px solid rgba(210,215,230,.19);
+  border-radius:19px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.07),
+    0 8px 30px rgba(0,0,0,.28);
+}
 .chat-composer textarea{
+  display:block;
   width:100%;
   min-height:55px;
   max-height:130px;
+  resize:vertical;
+  color:#F1F0ED;
+  font-size:15px;
+  line-height:1.6;
+  background:transparent;
+  border:0;
+  outline:none;
+  padding:5px 2px 12px;
+}
+
+.chat-composer textarea::placeholder{
+  color:#858791;
+}
+
+
+.chat-composer .chatrow{
+  padding-top:10px;
+  border-top:1px solid rgba(210,215,230,.10);
+  gap:8px;
+}
+
+.chat-composer .muted{
+  font-size:8px;
+  letter-spacing:1.4px;
+  color:#92949E;
+}
+
+.chat-composer .action{
+  border-radius:20px;
+  padding:9px 12px;
+  font-size:11px;
+  border-color:rgba(210,215,230,.20);
+}
+
+.chat-composer .send{
+  border-radius:20px;
+  padding:10px 16px;
+  background:linear-gradient(120deg,#F0F0F2,#AEB0BA);
+  color:#17181D;
+  font-size:12px;
+  font-weight:600;
 }
 
 #reply{
@@ -978,26 +1043,26 @@ if(current==="Assistant"){
     </div>
 
     <div class="chat-composer">
-      <textarea id="message" placeholder="Message LIFE AI..."></textarea>
-      <div class="chatrow">
-  <span class="muted">Your personal intelligence</span>
+  <div class="composer-shell">
 
-  <div style="display:flex;align-items:center;gap:8px;">
-    <button class="action" onclick="newChat()" style="
-      border:1px solid #55565c;
-      color:#F1EEE8;
-      background:#202125;
-      border-radius:20px;
-      padding:10px 13px;
-      font-size:12px;
-    ">
-      + New Chat
-    </button>
+    <textarea id="message" placeholder="Message LIFE AI..."></textarea>
 
-    <button class="send" onclick="sendMessage()">Send ↗</button>
+    <div class="chatrow">
+      <span class="muted">YOUR PERSONAL INTELLIGENCE</span>
+
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button class="action" onclick="newChat()">
+          + New Chat
+        </button>
+
+        <button class="send" onclick="sendMessage()">
+          Send ↗
+        </button>
+      </div>
+    </div>
+
   </div>
 </div>
-    </div>
   `;
 }
 
