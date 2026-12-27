@@ -3159,20 +3159,34 @@ box.disabled = true;
   userMessage.textContent = v;
   chat.appendChild(userMessage);
 
-  const assistantMessage = document.createElement("div");
-  assistantMessage.className = "assistant-thinking-container";
-  assistantMessage.innerHTML = `
+ const messageGroup = document.createElement("div");
+messageGroup.className = "message-group";
+
+const assistantMessage = document.createElement("div");
+assistantMessage.className = "assistant-thinking-container";
+assistantMessage.innerHTML = `
   <div class="ai-thinking">
     <span class="ai-thinking-symbol"></span>
     <span>LIFE AI is thinking</span>
   </div>
 `;
-  chat.appendChild(assistantMessage);
 
-  assistantMessage.scrollIntoView({
-    behavior: "smooth",
-    block: "end"
-  });
+const copyButton = document.createElement("button");
+copyButton.className = "message-copy";
+copyButton.innerHTML = `<span class="copy-icon">⧉</span>`;
+copyButton.setAttribute("aria-label", "Copy response");
+copyButton.style.display = "none";
+
+copyButton.onclick = () => copyAIMessage(copyButton);
+
+messageGroup.appendChild(assistantMessage);
+messageGroup.appendChild(copyButton);
+chat.appendChild(messageGroup);
+
+assistantMessage.scrollIntoView({
+  behavior: "smooth",
+  block: "end"
+});
 
   data.messages = Array.isArray(data.messages) ? data.messages : [];
 
@@ -3269,6 +3283,7 @@ assistantMessage.innerHTML = DOMPurify.sanitize(
 if(!replyText.trim()){
   throw new Error("Empty AI response.");
 }
+    copyButton.style.display = "block";
     const rememberMatch = v.match(
       /(?:ține minte că|remember that)\s*(.+)/i
     );
