@@ -3230,12 +3230,21 @@ copyButton.className = "message-copy";
 copyButton.innerHTML = `<span class="copy-icon">⧉</span>`;
 copyButton.setAttribute("aria-label", "Copy response");
 copyButton.style.display = "none";
+
 const regenerateButton = document.createElement("button");
 regenerateButton.className = "message-copy";
 regenerateButton.innerHTML = `<span class="copy-icon">⟳</span>`;
 regenerateButton.setAttribute("aria-label", "Regenerate response");
 regenerateButton.style.display = "none";
+
+const continueButton = document.createElement("button");
+continueButton.className = "message-copy";
+continueButton.innerHTML = `<span class="copy-icon">↻</span>`;
+continueButton.setAttribute("aria-label", "Continue response");
+continueButton.style.display = "none";
+
 copyButton.onclick = () => copyAIMessage(copyButton);
+
 regenerateButton.onclick = () => {
   regenerateAIMessage({
     button: regenerateButton,
@@ -3245,9 +3254,21 @@ regenerateButton.onclick = () => {
     conversationId: activeConversation.id
   });
 };
+
+continueButton.onclick = () => {
+  continueAIMessage({
+    button: continueButton,
+    assistantMessage,
+    conversationId: activeConversation.id
+  });
+};
+
 const messageActions = document.createElement("div");
 messageActions.className = "message-actions";
 
+messageActions.appendChild(copyButton);
+messageActions.appendChild(regenerateButton);
+messageActions.appendChild(continueButton);
 
 
 messageActions.appendChild(copyButton);
