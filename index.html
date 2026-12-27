@@ -3633,6 +3633,7 @@ if (!lastMessage) return;
       assistantMessage.innerHTML = DOMPurify.sanitize(
         marked.parse(previousText + continuedText)
       );
+      lifeAISmartScrollToBottom();
     }
 
     continuedText += decoder.decode();
