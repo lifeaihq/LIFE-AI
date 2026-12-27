@@ -3573,11 +3573,11 @@ if(
 
   if (!conversation) return;
 
-  const lastMessage = conversation.messages[
-    conversation.messages.length - 1
-  ];
+  const lastMessage = [...conversation.messages]
+  .reverse()
+  .find(message => message.role === "assistant");
 
-  if (!lastMessage || lastMessage.role !== "assistant") return;
+if (!lastMessage) return;
 
   const previousText = lastMessage.content;
 
