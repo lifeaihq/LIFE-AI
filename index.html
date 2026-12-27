@@ -3525,6 +3525,7 @@ if(
       assistantMessage.innerHTML = DOMPurify.sanitize(
         marked.parse(replyText)
       );
+      lifeAISmartScrollToBottom();
     }
 
     replyText += decoder.decode();
