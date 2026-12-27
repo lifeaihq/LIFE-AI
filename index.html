@@ -942,7 +942,16 @@ function deleteTask(index){
 }window.onerror = function(message, source, line, column){
   alert("LIFE AI ERROR: " + message + " | Line: " + line);
 };
-  function newChat(){
+  
+function newChat(){
+  const box = document.getElementById("message");
+
+  if(box){
+    box.value = "";
+    box.style.height = "38px";
+    box.style.overflowY = "hidden";
+  }
+
   data.conversations = Array.isArray(data.conversations)
     ? data.conversations
     : [];
@@ -962,6 +971,7 @@ function deleteTask(index){
   save();
   render();
 }
+
   function openConversation(id){
   data.conversations = Array.isArray(data.conversations)
     ? data.conversations
