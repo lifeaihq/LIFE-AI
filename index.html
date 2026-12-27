@@ -3516,14 +3516,11 @@ if(
     );
 
     if (activeConversation?.id === conversationId) {
-      const index = data.messages.findLastIndex(
-        m => m.role === "assistant"
-      );
-
-      if (index !== -1) {
-        data.messages[index].content = replyText;
-      }
-    }
+  data.messages = conversation.messages.map(m => ({
+    role: m.role,
+    content: m.content
+  }));
+}
 
     assistantMessage.innerHTML = DOMPurify.sanitize(
       marked.parse(replyText)
