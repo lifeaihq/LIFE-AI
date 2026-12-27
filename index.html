@@ -3195,15 +3195,21 @@ while(true){
 
   if(done) break;
 
-  replyText += decoder.decode(value, { stream: true });
+  const chunkText = decoder.decode(value, { stream: true });
 
-if(replyText.length > 0){
-  assistantMessage.className = "chat-message assistant";
-}
+  if(!chunkText) continue;
 
-assistantMessage.innerHTML = DOMPurify.sanitize(
-  marked.parse(replyText)
-);
+  replyText += chunkText;
+
+  if(replyText.length > 0){
+    assistantMessage.className = "chat-message assistant";
+  }
+
+  await new Promise(resolve => setTimeout(resolve, 30));
+
+  assistantMessage.innerHTML = DOMPurify.sanitize(
+    marked.parse(replyText)
+  );
 }
 
 replyText += decoder.decode();
