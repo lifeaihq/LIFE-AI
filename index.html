@@ -3109,20 +3109,58 @@ const response = await fetch(
   {
     method: "POST",
     headers: requestHeaders,
-        body: JSON.stringify({
-          message: v,
-          history: conversationHistory,
-          memory: data.memory || []
-        })
-      }
-    );
+    body: JSON.stringify({
+      message: v,
+      history: conversationHistory,
+      memory: data.memory || [],
+      stream: true
+    })
+  }
+);
 
-    const result = await response.json();
+if(!response.ok){
+  const errorText = await response.text();
+  let errorData = {};
 
-    if(!response.ok){
-      throw new Error(result.error || "Request failed");
-    }
+  try {
+    errorData = JSON.parse(errorText);
+  } catch {}
 
+  throw new Error(errorData.error || "Request failed");
+}
+
+if(!response.body){
+  throw new Error("Streaming is not supported.");
+}
+
+const reader = response.body.getReader();
+const decoder = new TextDecoder();
+
+let replyText = "";
+
+assistantMessage.textContent = "";
+
+while(true){
+  const { value, done } = await reader.read();
+
+  if(done) break;
+
+  replyText += decoder.decode(value, { stream: true });
+
+  assistantMessage.innerHTML = DOMPurify.sanitize(
+    marked.parse(replyText)
+  );
+}
+
+replyText += decoder.decode();
+
+assistantMessage.innerHTML = DOMPurify.sanitize(
+  marked.parse(replyText)
+);
+
+if(!replyText.trim()){
+  throw new Error("Empty AI response.");
+}
     const rememberMatch = v.match(
       /(?:ține minte că|remember that)\s*(.+)/i
     );
@@ -3136,17 +3174,17 @@ const response = await fetch(
     }
 
     assistantMessage.innerHTML = DOMPurify.sanitize(
-  marked.parse(result.reply || "")
+  marked.parse(replyText)
 );
 
-    activeConversation.messages.push({
+activeConversation.messages.push({
   role: "assistant",
-  content: result.reply
+  content: replyText
 });
 
 data.messages.push({
   role: "assistant",
-  content: result.reply
+  content: replyText
 });
 
 if(
