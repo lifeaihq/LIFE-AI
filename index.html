@@ -1207,13 +1207,20 @@ if(current==="Assistant"){
         ` : ""}
 
         ${(data.messages || []).map(m=>`
-  <div class="chat-message ${m.role==="user"?"user":"assistant"}">${
-    m.role === "assistant"
-      ? DOMPurify.sanitize(marked.parse(m.content || ""))
-      : escapeHTML(m.content || "")
-  }</div>
-`).join("")}
+  <div class="message-group">
+    <div class="chat-message ${m.role==="user"?"user":"assistant"}">${
+      m.role === "assistant"
+        ? DOMPurify.sanitize(marked.parse(m.content || ""))
+        : escapeHTML(m.content || "")
+    }</div>
 
+    ${m.role === "assistant" ? `
+      <button class="message-copy" onclick="copyAIMessage(this)">
+        Copy
+      </button>
+    ` : ""}
+  </div>
+`).join("")}
       </div>
     </div>
 
