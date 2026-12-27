@@ -3148,6 +3148,38 @@ async function auth(){
 }
 render();
 </script>
+  
+<script>
+/* LIFE AI — Dynamic Expanding Composer */
+
+const lifeAIComposer = document.getElementById("message");
+
+if (lifeAIComposer) {
+  function resizeLifeAIComposer() {
+    lifeAIComposer.style.height = "38px";
+
+    const newHeight = Math.min(
+      lifeAIComposer.scrollHeight,
+      120
+    );
+
+    lifeAIComposer.style.height = newHeight + "px";
+
+    lifeAIComposer.style.overflowY =
+      lifeAIComposer.scrollHeight > 120
+        ? "auto"
+        : "hidden";
+  }
+
+  lifeAIComposer.addEventListener(
+    "input",
+    resizeLifeAIComposer
+  );
+
+  resizeLifeAIComposer();
+}
+</script>
+
 </body>
 </html>
 
