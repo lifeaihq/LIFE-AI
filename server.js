@@ -277,12 +277,16 @@ res.json({ reply });
 
 
   } catch (error) {
-    console.error("LIFE AI error:", error.message);
+  console.error("LIFE AI error:", error.message);
 
-    res.status(500).json({
-      error: "LIFE AI could not process your message."
-    });
+  if (res.headersSent) {
+    return res.end();
   }
+
+  res.status(500).json({
+    error: "LIFE AI could not process your message."
+  });
+}
 });
 app.delete("/api/account", async (req, res) => {
   try {
