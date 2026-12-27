@@ -3167,6 +3167,7 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
 async function sendMessage(){
   const box = document.getElementById("message");
   const chat = document.getElementById("chatMessages");
+  lifeAIInitSmartScroll();
   const v = box.value.trim();
 
   if(!v || box.disabled) return;
