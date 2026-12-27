@@ -1262,9 +1262,9 @@ if(current==="Assistant"){
     }</div>
 
     ${m.role === "assistant" ? `
-      <button class="message-copy" onclick="copyAIMessage(this)">
-        Copy
-      </button>
+      <button class="message-copy" onclick="copyAIMessage(this)" aria-label="Copy response">
+  <span class="copy-icon">⧉</span>
+</button>
     ` : ""}
   </div>
 `).join("")}
