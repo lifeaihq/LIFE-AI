@@ -184,6 +184,43 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   border-radius:5px 19px 19px 19px;
   box-shadow:0 8px 28px rgba(0,0,0,.10);
 }
+  /* LIFE AI — Premium Thinking Indicator */
+
+.ai-thinking{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:rgba(220,222,230,.65);
+  font-size:13px;
+  letter-spacing:.7px;
+  animation:thinkingFade 1.8s ease-in-out infinite;
+}
+
+.ai-thinking-symbol{
+  width:17px;
+  height:17px;
+  border:1px solid rgba(220,225,235,.25);
+  border-top-color:#E5E5E8;
+  border-right-color:rgba(220,225,235,.75);
+  border-radius:50%;
+  animation:thinkingRotate 1.2s linear infinite;
+  box-shadow:0 0 12px rgba(220,225,235,.12);
+}
+
+@keyframes thinkingRotate{
+  to{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes thinkingFade{
+  0%,100%{
+    opacity:.45;
+  }
+  50%{
+    opacity:1;
+  }
+}
 /* LIFE AI — Premium Markdown Typography */
 
 .chat-message.assistant p{
