@@ -3696,10 +3696,7 @@ function lifeAISmartScrollToBottom(force = false) {
 
   if (!force && !lifeAISmartScroll.isFollowing) return;
 
-  chat.scrollTo({
-    top: chat.scrollHeight,
-    behavior: "smooth"
-  });
+  chat.scrollTop = chat.scrollHeight;
 }
 
 function lifeAIInitSmartScroll() {
