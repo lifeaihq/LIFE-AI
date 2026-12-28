@@ -3386,10 +3386,10 @@ while(true){
 
   await new Promise(resolve => setTimeout(resolve, 30));
 
-  assistantMessage.innerHTML = DOMPurify.sanitize(
-    marked.parse(replyText)
-  );
-  lifeAISmartScrollToBottom();
+  lifeAIRenderStreamingMessage(
+  assistantMessage,
+  replyText
+);
 }
 
 replyText += decoder.decode();
@@ -3543,10 +3543,10 @@ if(
 
       replyText += decoder.decode(value, { stream: true });
 
-      assistantMessage.innerHTML = DOMPurify.sanitize(
-        marked.parse(replyText)
-      );
-      lifeAISmartScrollToBottom();
+      lifeAIRenderStreamingMessage(
+  assistantMessage,
+  replyText
+);
     }
 
     replyText += decoder.decode();
@@ -3652,10 +3652,10 @@ if (!lastMessage) return;
 
       continuedText += decoder.decode(value, { stream: true });
 
-      assistantMessage.innerHTML = DOMPurify.sanitize(
-        marked.parse(previousText + continuedText)
-      );
-      lifeAISmartScrollToBottom();
+      lifeAIRenderStreamingMessage(
+  assistantMessage,
+  previousText + continuedText
+);
     }
 
     continuedText += decoder.decode();
