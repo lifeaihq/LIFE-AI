@@ -4221,8 +4221,9 @@ if (!lastMessage) return;
         body: JSON.stringify({
           message: "Continue your previous response from exactly where you stopped. Do not repeat anything. Continue naturally.",
           history: conversation.messages,
-          memory: data.memory || [],
-          stream: true
+summary: conversation.summary || "",
+memory: data.memory || [],
+stream: true
         })
       }
     );
