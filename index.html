@@ -90,7 +90,30 @@ main{max-width:760px;margin:auto;padding:28px 19px 110px}
 h1{font:36px Georgia,serif;font-weight:400;line-height:1.15;margin:12px 0}
 h2{font:25px Georgia,serif;font-weight:400}
 p{color:var(--muted);line-height:1.6}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin:13px 0}
+.card{
+  background:
+    linear-gradient(
+      145deg,
+      rgba(235,240,255,.045),
+      rgba(255,255,255,.012) 48%,
+      rgba(190,200,220,.025)
+    ),
+    var(--panel);
+
+  border:1px solid rgba(210,220,235,.14);
+  border-radius:17px;
+  padding:18px;
+  margin:13px 0;
+
+  box-shadow:
+    0 8px 26px rgba(0,0,0,.16),
+    inset 0 1px 0 rgba(255,255,255,.035);
+
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
 .tile{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px;text-align:left;color:var(--white);min-height:110px}
 .tile b{display:block;font:19px Georgia,serif;margin:13px 0 5px}
