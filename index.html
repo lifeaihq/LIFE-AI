@@ -3807,7 +3807,7 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
         method: "POST",
         headers,
         body: JSON.stringify({
-          messages: messages.slice(lastCount),
+          messages: messages.slice(Math.max(0, lastCount - 2)),
           summary: conversation.summary || ""
         })
       }
