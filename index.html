@@ -728,7 +728,73 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   border-color:rgba(235,240,255,.48);
   box-shadow:0 0 14px rgba(220,230,250,.16);
 }
+/* LIFE AI — Premium Attachment Menu */
 
+.composer-attachments-menu{
+  position:absolute;
+  left:12px;
+  bottom:65px;
+  z-index:20;
+
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+
+  min-width:175px;
+  padding:8px;
+
+  background:rgba(25,27,34,.82);
+  border:1px solid rgba(225,232,245,.20);
+  border-radius:17px;
+
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.32),
+    inset 0 1px 0 rgba(255,255,255,.10);
+
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px) scale(.97);
+
+  transition:
+    opacity .22s ease,
+    transform .22s ease,
+    visibility .22s ease;
+}
+
+.composer-attachments-menu.open{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0) scale(1);
+}
+
+.composer-attachments-menu button{
+  display:flex;
+  align-items:center;
+  gap:11px;
+
+  width:100%;
+  padding:11px 12px;
+
+  color:#E9EBF2;
+  background:transparent;
+  border:0;
+  border-radius:11px;
+
+  font-size:12px;
+  text-align:left;
+}
+
+.composer-attachments-menu button:active{
+  background:rgba(225,232,245,.10);
+}
+
+.composer-attachments-menu button span{
+  color:#DCE3F0;
+  font-size:17px;
+}
 
 #reply{
   scroll-margin-bottom:100px;
@@ -1510,6 +1576,15 @@ if(current==="Assistant"){
 
     <div class="chat-composer">
   <div class="composer-shell">
+  <div class="composer-attachments-menu" id="composerAttachmentsMenu">
+  <button type="button" onclick="lifeAIChooseImage()">
+    <span>▧</span> Add image
+  </button>
+
+  <button type="button" onclick="lifeAIChooseFile()">
+    <span>＋</span> Add document
+  </button>
+</div>
 
     <textarea id="message" placeholder="Message LIFE AI..."></textarea>
 
