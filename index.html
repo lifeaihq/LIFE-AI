@@ -879,34 +879,100 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   gap:8px;
 }
 
+/* LIFE AI — PLATINUM NEW CHAT BUTTON */
+
 .chat-composer .action{
+  position:relative;
+
   border-radius:20px;
   padding:8px 11px;
+
   font-size:11px;
-  border-color:rgba(225,230,245,.24);
+  font-weight:500;
+  letter-spacing:.15px;
   white-space:nowrap;
+
+  color:#E9ECF4;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255,255,255,.13),
+      rgba(210,220,240,.035) 55%,
+      rgba(255,255,255,.055)
+    );
+
+  border:1px solid rgba(225,232,245,.30);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.17),
+    0 3px 12px rgba(0,0,0,.18),
+    0 0 10px rgba(220,230,245,.045);
+
+  backdrop-filter:blur(16px) saturate(160%);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);
+
+  transition:
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
 }
 
+.chat-composer .action:active{
+  transform:scale(.97);
+  border-color:rgba(245,248,255,.48);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.2),
+    0 0 14px rgba(220,230,250,.12);
+}
+
+/* LIFE AI — PLATINUM SEND BUTTON */
+
 .chat-composer .send{
+  position:relative;
+
   border-radius:50px;
   padding:9px 15px;
 
-  background:linear-gradient(
-    125deg,
-    #FFFFFF,
-    #E1E2E9 55%,
-    #B9BBC6
-  );
+  background:
+    linear-gradient(
+      125deg,
+      #FFFFFF 0%,
+      #F0F1F6 30%,
+      #D9DDE7 62%,
+      #B8BECC 100%
+    );
 
   color:#17181D;
+
   font-size:12px;
-  font-weight:600;
+  font-weight:650;
+  letter-spacing:.15px;
   white-space:nowrap;
 
+  border:1px solid rgba(255,255,255,.72);
+
   box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.85),
-    0 3px 12px rgba(0,0,0,.2),
-    0 0 12px rgba(230,235,248,.09);
+    inset 0 1px 1px rgba(255,255,255,.95),
+    inset 0 -1px 1px rgba(130,140,160,.18),
+    0 3px 12px rgba(0,0,0,.22),
+    0 0 15px rgba(230,235,248,.13);
+
+  transition:
+    background .25s ease,
+    box-shadow .25s ease,
+    transform .25s ease;
+}
+
+.chat-composer .send:active{
+  transform:scale(.96);
+
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.85),
+    0 2px 8px rgba(0,0,0,.2),
+    0 0 18px rgba(230,235,248,.20);
 }
 
 /* ATTACHMENT MENU */
