@@ -3685,6 +3685,37 @@ if (!lastMessage) return;
     button.classList.remove("regenerating");
   }
 }
+  /* LIFE AI — PREMIUM STREAM RENDERER */
+
+function lifeAIRenderStreamingMessage(
+  element,
+  text,
+  force = false
+) {
+  if (!element) return;
+
+  if (element._lifeAIFramePending) {
+    element._lifeAIQueuedText = text;
+    return;
+  }
+
+  element._lifeAIQueuedText = text;
+  element._lifeAIFramePending = true;
+
+  requestAnimationFrame(() => {
+    const latestText = element._lifeAIQueuedText;
+
+    element._lifeAIFramePending = false;
+
+    if (latestText === undefined) return;
+
+    element.innerHTML = DOMPurify.sanitize(
+      marked.parse(latestText)
+    );
+
+    lifeAISmartScrollToBottom();
+  });
+}
   /* LIFE AI — SMART SCROLL CORE */
 
 let lifeAISmartScroll = {
