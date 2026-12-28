@@ -3930,8 +3930,9 @@ const response = await fetch(
     body: JSON.stringify({
       message: v,
       history: conversationHistory,
-      memory: data.memory || [],
-      stream: true
+summary: activeConversation.summary || "",
+memory: data.memory || [],
+stream: true
     })
   }
 );
