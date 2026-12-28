@@ -311,6 +311,7 @@ res.json({ reply });
 }
 });
 app.post("/api/summarize", summaryLimiter, async (req, res) => {
+  console.log("LIFE AI SUMMARY REQUEST RECEIVED");
   try {
     const {
       messages = [],
