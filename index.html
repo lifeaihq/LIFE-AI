@@ -754,8 +754,19 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
   transition:height .16s ease;
 }
 
+/* LIFE AI — PLATINUM PLACEHOLDER */
+
 .chat-composer textarea::placeholder{
-  color:rgba(220,222,232,.62);
+  color:rgba(226,231,242,.68);
+  opacity:1;
+  transition:
+    color .3s ease,
+    text-shadow .3s ease;
+}
+
+.chat-composer textarea:focus::placeholder{
+  color:rgba(235,240,250,.42);
+  text-shadow:0 0 8px rgba(220,230,245,.12);
 }
 
 /* MICROPHONE */
