@@ -1684,43 +1684,78 @@ if(current==="Assistant"){
 
     <div class="chat-composer">
   <div class="composer-shell">
-  <div class="composer-attachments-menu" id="composerAttachmentsMenu">
-  <button type="button" onclick="lifeAIChooseImage()">
-    <span>▧</span> Add image
-  </button>
 
-  <button type="button" onclick="lifeAIChooseFile()">
-    <span>＋</span> Add document
-  </button>
-</div>
+    <div class="composer-attachments-menu" id="composerAttachmentsMenu">
+      <button type="button" onclick="lifeAIChooseImage()">
+        <span>▧</span> Add image
+      </button>
 
-    <textarea id="message" placeholder="Message LIFE AI..."></textarea>
+      <button type="button" onclick="lifeAIChooseFile()">
+        <span>＋</span> Add document
+      </button>
+    </div>
+
+    <div class="composer-input-row">
+
+      <button
+        class="composer-plus"
+        type="button"
+        aria-label="More options"
+        onclick="lifeAIToggleAttachments(this)"
+      >+</button>
+
+      <div class="composer-divider"></div>
+
+      <textarea
+        id="message"
+        placeholder="Message LIFE AI..."
+        rows="1"
+      ></textarea>
+
+      <button
+        class="composer-mic"
+        type="button"
+        aria-label="Microphone"
+      >
+        <svg viewBox="0 0 24 24" width="21" height="21"
+          fill="none" stroke="currentColor"
+          stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="9" y="3" width="6" height="12" rx="3"/>
+          <path d="M5 11a7 7 0 0 0 14 0"/>
+          <path d="M12 18v3M9 21h6"/>
+        </svg>
+      </button>
+
+    </div>
 
     <div class="chatrow">
+
       <span class="muted">YOUR PERSONAL INTELLIGENCE</span>
 
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="composer-actions">
 
-  <button
-    class="composer-plus"
-    type="button"
-    aria-label="More options"
-    onclick="lifeAIToggleAttachments(this)"
-  >+</button>
+        <button
+          class="action"
+          type="button"
+          onclick="newChat()"
+        >+ New Chat</button>
 
-  <button class="action" onclick="newChat()">
-    + New Chat
-  </button>
+        <button
+          class="send"
+          type="button"
+          onclick="sendMessage()"
+        >Send ↗</button>
 
-  <button class="send" onclick="sendMessage()">
-    Send ↗
-  </button>
+      </div>
 
-</div>
     </div>
 
   </div>
 </div>
+    
+
+  
     `;
 
   lifeAIInitSmartScroll();
