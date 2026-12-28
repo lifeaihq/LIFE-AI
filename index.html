@@ -4052,6 +4052,20 @@ function lifeAIInitSmartScroll() {
     { passive: true }
   );
 }
+  /* LIFE AI — Attachment Menu */
+
+function lifeAIToggleAttachments(button){
+  const menu = document.getElementById("composerAttachmentsMenu");
+
+  if(!menu) return;
+
+  menu.classList.toggle("open");
+
+  button.setAttribute(
+    "aria-expanded",
+    menu.classList.contains("open") ? "true" : "false"
+  );
+}
 function openAuth(){document.getElementById("modal").classList.add("open")}
 function closeAuth(){document.getElementById("modal").classList.remove("open")}
 function switchAuth(){register=!register;document.getElementById("authTitle").textContent=register?"Create your account":"Welcome back";document.getElementById("authSwitch").textContent=register?"Already have an account? Sign in":"Create an account"}
