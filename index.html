@@ -4107,11 +4107,12 @@ if(
         method: "POST",
         headers,
         body: JSON.stringify({
-          message: prompt,
-          history,
-          memory: data.memory || [],
-          stream: true
-        })
+  message: prompt,
+  history,
+  summary: conversation.summary || "",
+  memory: data.memory || [],
+  stream: true
+})
       }
     );
 
