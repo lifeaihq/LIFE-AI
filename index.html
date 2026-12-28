@@ -3773,6 +3773,62 @@ function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":
     console.error("Copy failed:", error);
   });
 }
+  async function lifeAIUpdateConversationSummary(conversation){
+
+  if(!conversation) return;
+
+  const messages = Array.isArray(conversation.messages)
+    ? conversation.messages
+    : [];
+
+  const lastCount = conversation.summaryMessageCount || 0;
+
+  if(messages.length < 20) return;
+
+  if(messages.length - lastCount < 10) return;
+
+  try {
+    const { data: sessionData } =
+      await supabaseClient.auth.getSession();
+
+    const headers = {
+      "Content-Type": "application/json"
+    };
+
+    const token = sessionData.session?.access_token;
+
+    if(token){
+      headers.Authorization = "Bearer " + token;
+    }
+
+    const response = await fetch(
+      "https://life-ai-backend-6xc3.onrender.com/api/summarize",
+      {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          messages: messages.slice(lastCount),
+          summary: conversation.summary || ""
+        })
+      }
+    );
+
+    if(!response.ok){
+      throw new Error("Summary request failed");
+    }
+
+    const result = await response.json();
+
+    if(result.summary){
+      conversation.summary = result.summary;
+      conversation.summaryMessageCount = messages.length;
+      await save();
+    }
+
+  } catch(error) {
+    console.error("LIFE AI summary update error:", error);
+  }
+}
 async function sendMessage(){
   const box = document.getElementById("message");
   const chat = document.getElementById("chatMessages");
