@@ -705,15 +705,26 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
 
 /* DIVIDER */
 
+/* LIFE AI — PLATINUM LIGHT DIVIDER */
+
 .composer-divider{
   flex:0 0 1px;
   height:25px;
+
   background:linear-gradient(
     to bottom,
-    transparent,
-    rgba(225,232,245,.35),
-    transparent
+    transparent 0%,
+    rgba(210,220,240,.18) 15%,
+    rgba(235,240,250,.72) 50%,
+    rgba(210,220,240,.18) 85%,
+    transparent 100%
   );
+
+  box-shadow:
+    0 0 4px rgba(225,235,250,.18),
+    0 0 9px rgba(210,220,245,.08);
+
+  opacity:.9;
 }
 
 /* MESSAGE FIELD */
