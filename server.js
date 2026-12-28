@@ -37,7 +37,11 @@ app.get("/health", (req, res) => {
 app.post("/api/chat", chatLimiter, async (req, res) => {
   console.log("LIFE AI CHAT REQUEST RECEIVED");
   try {
-    const { message, history = [] } = req.body;
+    const {
+  message,
+  history = [],
+  summary = ""
+} = req.body;
 
     if (!process.env.GEMINI_API_KEY) {
       return res.status(500).json({
@@ -151,7 +155,16 @@ const safeRecall = archivedConversations
           text: "You are LIFE AI, a premium personal AI assistant. Be intelligent, natural, friendly, calm and professional. Always respond in the same language as the user. If the user writes in Romanian, respond in Romanian. Understand conversation context, provide accurate and practical answers, explain complex topics simply, and never invent information. Be helpful, thoughtful and solution-oriented. Your identity is LIFE AI, a reliable assistant designed to make everyday life easier."
         }]
       },
-      contents: [...(userMemory.length
+      contents: [...(typeof summary === "string" && summary.trim()
+  ? [{
+      role: "user",
+      parts: [{
+        text:
+          "Persistent summary of this conversation. Use it as background context and preserve continuity:\n" +
+          summary.slice(0, 12000)
+      }]
+    }]
+  : []),...(userMemory.length
   ? [{
       role: "user",
       parts: [{
