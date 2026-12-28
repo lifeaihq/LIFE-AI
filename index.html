@@ -177,11 +177,24 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
 .chat-message.assistant{
   align-self:flex-start;
   color:#E5E5E8;
-  background:rgba(255,255,255,.018);
-  border:1px solid rgba(190,195,210,.10);
-  border-left:2px solid rgba(190,195,210,.38);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(235,240,255,.035),
+      rgba(255,255,255,.012) 55%,
+      rgba(210,220,245,.025)
+    );
+
+  border:1px solid rgba(210,220,235,.14);
+  border-left:2px solid rgba(225,232,245,.58);
+
   border-radius:5px 19px 19px 19px;
-  box-shadow:0 8px 28px rgba(0,0,0,.10);
+
+  box-shadow:
+    0 8px 28px rgba(0,0,0,.12),
+    0 0 22px rgba(210,220,245,.045);
+
   animation:messageAppear .75s cubic-bezier(.16,1,.3,1) both;
 }
   .message-group{
@@ -265,22 +278,33 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
 .ai-thinking{
   display:flex;
   align-items:center;
-  gap:10px;
-  color:rgba(220,222,230,.65);
+  gap:12px;
+
+  color:rgba(242,244,250,.88);
   font-size:13px;
-  letter-spacing:.7px;
+  letter-spacing:.8px;
+  font-weight:500;
+
   animation:thinkingFade 1.8s ease-in-out infinite;
+
+  text-shadow:
+    0 0 8px rgba(235,240,255,.16);
 }
 
 .ai-thinking-symbol{
-  width:17px;
-  height:17px;
-  border:1px solid rgba(220,225,235,.25);
-  border-top-color:#E5E5E8;
-  border-right-color:rgba(220,225,235,.75);
+  width:19px;
+  height:19px;
+  border:1px solid rgba(235,240,255,.28);
+  border-top-color:#FFFFFF;
+  border-right-color:#DCE5F5;
   border-radius:50%;
-  animation:thinkingRotate 1.2s linear infinite;
-  box-shadow:0 0 12px rgba(220,225,235,.12);
+
+  animation:thinkingRotate 1s linear infinite;
+
+  box-shadow:
+    0 0 8px rgba(235,240,255,.35),
+    0 0 18px rgba(210,220,245,.22),
+    inset 0 0 7px rgba(235,240,255,.12);
 }
 
 @keyframes thinkingRotate{
@@ -291,10 +315,15 @@ textarea{width:100%;resize:vertical;min-height:76px;background:transparent;color
 
 @keyframes thinkingFade{
   0%,100%{
-    opacity:.45;
+    opacity:.78;
+    text-shadow:0 0 5px rgba(235,240,255,.12);
   }
+
   50%{
     opacity:1;
+    text-shadow:
+      0 0 8px rgba(235,240,255,.35),
+      0 0 18px rgba(210,220,245,.18);
   }
 }
   .assistant-thinking-container{
